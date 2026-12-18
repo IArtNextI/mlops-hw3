@@ -1,12 +1,12 @@
 {
- "boot_id": "1539f7acfa2b",
- "memory_key": "persist_5534de",
- "dialog_id": "044fe937-8614-4697-b39a-6cde8d5f768d",
+ "boot_id": "3a823b6ccea1",
+ "memory_key": "persist_3c7811",
+ "dialog_id": "c8947e32-570c-44a8-aeba-b28ec590a35f",
  "requests": [
-  "214b1c46-ff3b-4751-a5ed-6e659f06c023",
-  "16ced099-54ef-4e2c-8ce5-b4c17bac26e9"
+  "5cd08f3a-a249-4dbf-a4b4-7682e7dacd4b",
+  "c4ea25c2-8c40-48bd-ad6d-8ed056217685"
  ],
- "ticket_id": "T202",
+ "ticket_id": "T201",
  "after": {
   "checks": {
    "process_restarted": true,
@@ -19,9 +19,8 @@
    "T100",
    "T101",
    "T200",
-   "T201",
-   "T202"
+   "T201"
   ],
-  "answer": "В вашей памяти: persist_5534de — инструкции для Linux; persist_471aa8 — инструкции для Linux."
+  "answer": "Из моей памяти о ваших предпочтениях: вы просили формат **инструкций для Linux (версия 1)**.\n\nПоиск по документации NimbusDesk не дал сведений о формате инструкций, поэтому дополнительно ничего не про"
  }
 }

@@ -29,5 +29,5 @@ say() { curl -sN -XPOST "localhost:8000/v1/dialogs/$1/messages" -H "Authorizatio
   `answer_reset` и успешная попытка), `step_limit` и `client_cancel` в `results/traces/*.timeline.txt`.
 - Нагрузка: `make load CONFIG=baseline CONCURRENCY=8`. Для демонстрации квоты:
   `SIM_MAX_CONCURRENCY=2 docker compose up -d llm-sim`.
-- Падение векторного хранилища: `docker compose stop vectordb`. `make health` возвращает код 1, но ответы идут через
+- Падение векторного хранилища: `docker compose stop vectordb`. `make health` завершается с ошибкой, но ответы идут через
   полнотекстовый резерв (`retrieval_done.degraded=true`). Потом `docker compose start vectordb`.

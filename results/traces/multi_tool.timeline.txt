@@ -1,14 +1,14 @@
-request 8c0a8743-8a80-4556-9a97-9723fd88f208 status=completed stop=final_answer ttft=330ms dur=506ms trace=f65d42f65794bf1d7af4419f99a19e86
-- POST /v1/dialogs/{dialog_id}/messages [UNSET] 520.4ms 
-  - fastapi.dependencies [UNSET] 0.6ms 
-  - fastapi.endpoint [UNSET] 2.5ms 
-    - agent.request [UNSET] 517.4ms status=completed stop_reason=final_answer
-      - history.load [UNSET] 0.7ms 
-      - memory.retrieve [UNSET] 2.5ms 
-      - tool.search_knowledge [UNSET] 4.3ms actor=pipeline status=ok attempts=1
-      - context.build [UNSET] 0.3ms 
-      - llm.call [UNSET] 129.5ms step=0 attempt=1 prompt=3542 completion=20 provider_ttft_ms=125.4 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12)
-      - tool.get_account [UNSET] 9.4ms actor=model status=ok attempts=1
-      - tool.get_service_status [UNSET] 5.0ms actor=model status=ok attempts=1
-      - llm.call [UNSET] 345.8ms step=1 attempt=1 prompt=3669 completion=71 provider_ttft_ms=124.5 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12)
-      - result.commit [UNSET] 5.3ms status=completed
+request 68250bc8-c4be-4032-8dcd-69988a28be2d status=completed stop=final_answer ttft=2081ms dur=3038ms trace=b84b2ee6625f7f91a67b6491ec29128a
+- POST /v1/dialogs/{dialog_id}/messages [UNSET] 3077.2ms 
+  - fastapi.dependencies [UNSET] 3.4ms 
+  - fastapi.endpoint [UNSET] 20.2ms 
+    - agent.request [UNSET] 3050.6ms status=completed stop_reason=final_answer
+      - history.load [UNSET] 6.2ms 
+      - memory.retrieve [UNSET] 15.8ms 
+      - tool.search_knowledge [UNSET] 23.3ms actor=pipeline status=ok attempts=1
+      - context.build [UNSET] 3.3ms 
+      - llm.call [UNSET] 985.8ms step=0 attempt=1 prompt=3527 completion=105 provider_ttft_ms=577.3 queue_ms=0.0 cost_status=estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)
+      - tool.get_account [UNSET] 48.3ms actor=model status=ok attempts=1
+      - tool.get_service_status [UNSET] 39.7ms actor=model status=ok attempts=1
+      - llm.call [UNSET] 1848.5ms step=1 attempt=1 prompt=3868 completion=245 provider_ttft_ms=874.6 queue_ms=0.0 cost_status=estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)
+      - result.commit [UNSET] 10.6ms status=completed

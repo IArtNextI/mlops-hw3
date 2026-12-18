@@ -1,11 +1,11 @@
-request 8acb337e-ea81-48fc-aff5-e02829fc459d status=cancelled stop=client_disconnect ttft=2551ms dur=2553ms trace=a72210fd7dd3a2d595baf1dd5a5d2f2b
-- POST /v1/dialogs/{dialog_id}/messages [ERROR] 2557.9ms 
-  - fastapi.dependencies [UNSET] 0.8ms 
-  - fastapi.endpoint [UNSET] 4.1ms 
-    - agent.request [UNSET] 2558.2ms status=cancelled stop_reason=client_disconnect
-      - history.load [UNSET] 0.8ms 
-      - memory.retrieve [UNSET] 1.6ms 
-      - tool.search_knowledge [UNSET] 8.6ms actor=pipeline status=ok attempts=1
-      - context.build [UNSET] 0.2ms 
-      - llm.call [UNSET] 2535.4ms step=0 attempt=1 queue_ms=0.0
-      - result.commit [UNSET] 4.0ms status=cancelled
+request 4f5d1909-4910-414d-b6b4-ffd2249618ef status=cancelled stop=client_disconnect ttft=828ms dur=842ms trace=6488d6a41f0ef229a84139e23011e066
+- POST /v1/dialogs/{dialog_id}/messages [ERROR] 850.8ms 
+  - fastapi.dependencies [UNSET] 3.1ms 
+  - fastapi.endpoint [UNSET] 9.9ms 
+    - agent.request [UNSET] 863.8ms status=cancelled stop_reason=client_disconnect
+      - history.load [UNSET] 2.5ms 
+      - memory.retrieve [UNSET] 4.3ms 
+      - tool.search_knowledge [UNSET] 7.7ms actor=pipeline status=ok attempts=1
+      - context.build [UNSET] 0.6ms 
+      - llm.call [UNSET] 808.2ms step=0 attempt=1 queue_ms=0.0
+      - result.commit [UNSET] 21.3ms status=cancelled

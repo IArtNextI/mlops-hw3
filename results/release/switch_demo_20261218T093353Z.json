@@ -1,0 +1,77 @@
+{
+ "dialog_id": "aa3d9753-201a-43c5-bce2-6ddc37257edd",
+ "turns": [
+  {
+   "deployed_config": "baseline@97c4a36537",
+   "boot_id": "fde4392ad3d3",
+   "text": "Сколько дней хранится корзина на Team?",
+   "request_id": "ed74f3e0-97ea-4182-99c6-602ac142fbea",
+   "status": "completed",
+   "request_config_version": "baseline@97c4a36537"
+  },
+  {
+   "deployed_config": "candidate@2258e793fd",
+   "boot_id": "8999a9254b02",
+   "text": "Поддерживает ли наша текущая подписка SAML SSO?",
+   "request_id": "5d9c98b2-0b03-4c4c-9dbe-6f33b25fa215",
+   "status": "completed",
+   "request_config_version": "candidate@2258e793fd"
+  },
+  {
+   "deployed_config": "baseline@97c4a36537",
+   "boot_id": "3a823b6ccea1",
+   "text": "Сколько версий файла хранит Team?",
+   "request_id": "df596120-ad18-497a-8a24-727226d714fd",
+   "status": "completed",
+   "request_config_version": "baseline@97c4a36537"
+  }
+ ],
+ "dialog_messages": [
+  {
+   "role": "user",
+   "status": "final",
+   "config_version": "baseline@97c4a36537",
+   "content": "Сколько дней хранится корзина на Team?"
+  },
+  {
+   "role": "assistant",
+   "status": "final",
+   "config_version": "baseline@97c4a36537",
+   "content": "На тарифе Team корзина хранит удалённые файлы **30 дней**. По истечении этого срока восстановить их средствами NimbusDes"
+  },
+  {
+   "role": "user",
+   "status": "final",
+   "config_version": "candidate@2258e793fd",
+   "content": "Поддерживает ли наша текущая подписка SAML SSO?"
+  },
+  {
+   "role": "assistant",
+   "status": "final",
+   "config_version": "candidate@2258e793fd",
+   "content": "Нет, текущая подписка вашей организации Aurora (тариф **Team**) SAML SSO не поддерживает. SAML SSO доступен только на та"
+  },
+  {
+   "role": "user",
+   "status": "final",
+   "config_version": "baseline@97c4a36537",
+   "content": "Сколько версий файла хранит Team?"
+  },
+  {
+   "role": "assistant",
+   "status": "final",
+   "config_version": "baseline@97c4a36537",
+   "content": "На тарифе Team хранится **30 последних версий** одного файла. Это количество версий, а не срок в днях. Просматривать вер"
+  }
+ ],
+ "checks": {
+  "all_turns_kept": true,
+  "configs_sequence": [
+   "baseline@97c4a36537",
+   "candidate@2258e793fd",
+   "baseline@97c4a36537"
+  ],
+  "switch_then_rollback": true,
+  "process_restarted_each_switch": true
+ }
+}

@@ -1,69 +1,9 @@
- Container nimbusdesk-hw3-tools-run-c1d3eae2fdad Creating 
- Container nimbusdesk-hw3-tools-run-c1d3eae2fdad Created 
-{"boot_id": "1539f7acfa2b", "memory_key": "persist_5534de", "dialog_id": "044fe937-8614-4697-b39a-6cde8d5f768d", "requests": ["214b1c46-ff3b-4751-a5ed-6e659f06c023", "16ced099-54ef-4e2c-8ce5-b4c17bac26e9"], "ticket_id": "T202"}
- Container nimbusdesk-hw3-tools-run-cafed96adf5e Creating 
- Container nimbusdesk-hw3-tools-run-cafed96adf5e Created 
+{"boot_id": "3a823b6ccea1", "memory_key": "persist_3c7811", "dialog_id": "c8947e32-570c-44a8-aeba-b28ec590a35f", "requests": ["5cd08f3a-a249-4dbf-a4b4-7682e7dacd4b", "c4ea25c2-8c40-48bd-ad6d-8ed056217685"], "ticket_id": "T201"}
   "domain": {
     "namespace": "default",
     "seed_tickets_inserted": 0,
-    "tickets_total": 5
- Image nimbusdesk/app:nimbusdesk-hw3 Building 
- Image nimbusdesk/app:nimbusdesk-hw3 Building 
- Image nimbusdesk/phoenix:23.0.0-nimbusdesk-hw3 Building 
- Image nimbusdesk/app:nimbusdesk-hw3 Building 
- Image nimbusdesk/app:nimbusdesk-hw3 Built 
- Image nimbusdesk/app:nimbusdesk-hw3 Built 
- Image nimbusdesk/phoenix:23.0.0-nimbusdesk-hw3 Built 
- Image nimbusdesk/app:nimbusdesk-hw3 Built 
- Network nimbusdesk-hw3_default Creating 
- Network nimbusdesk-hw3_default Created 
- Container nimbusdesk-hw3-llm-sim-1 Creating 
- Container nimbusdesk-hw3-phoenix-1 Creating 
- Container nimbusdesk-hw3-vectordb-1 Creating 
- Container nimbusdesk-hw3-postgres-1 Creating 
- Container nimbusdesk-hw3-postgres-1 Created 
- Container nimbusdesk-hw3-domain-api-1 Creating 
- Container nimbusdesk-hw3-phoenix-1 Created 
- Container nimbusdesk-hw3-vectordb-1 Created 
- Container nimbusdesk-hw3-llm-sim-1 Created 
- Container nimbusdesk-hw3-domain-api-1 Created 
- Container nimbusdesk-hw3-app-1 Creating 
- Container nimbusdesk-hw3-app-1 Created 
- Container nimbusdesk-hw3-llm-sim-1 Starting 
- Container nimbusdesk-hw3-phoenix-1 Starting 
- Container nimbusdesk-hw3-postgres-1 Starting 
- Container nimbusdesk-hw3-vectordb-1 Starting 
- Container nimbusdesk-hw3-llm-sim-1 Started 
- Container nimbusdesk-hw3-llm-sim-1 Waiting 
- Container nimbusdesk-hw3-phoenix-1 Started 
- Container nimbusdesk-hw3-postgres-1 Started 
- Container nimbusdesk-hw3-postgres-1 Waiting 
- Container nimbusdesk-hw3-vectordb-1 Started 
- Container nimbusdesk-hw3-vectordb-1 Waiting 
- Container nimbusdesk-hw3-postgres-1 Healthy 
- Container nimbusdesk-hw3-domain-api-1 Starting 
- Container nimbusdesk-hw3-vectordb-1 Healthy 
- Container nimbusdesk-hw3-domain-api-1 Started 
- Container nimbusdesk-hw3-domain-api-1 Waiting 
- Container nimbusdesk-hw3-llm-sim-1 Healthy 
- Container nimbusdesk-hw3-domain-api-1 Healthy 
- Container nimbusdesk-hw3-app-1 Starting 
- Container nimbusdesk-hw3-app-1 Started 
- Container nimbusdesk-hw3-postgres-1 Waiting 
- Container nimbusdesk-hw3-vectordb-1 Waiting 
- Container nimbusdesk-hw3-domain-api-1 Waiting 
- Container nimbusdesk-hw3-llm-sim-1 Waiting 
- Container nimbusdesk-hw3-phoenix-1 Waiting 
- Container nimbusdesk-hw3-app-1 Waiting 
- Container nimbusdesk-hw3-postgres-1 Healthy 
- Container nimbusdesk-hw3-vectordb-1 Healthy 
- Container nimbusdesk-hw3-llm-sim-1 Healthy 
- Container nimbusdesk-hw3-domain-api-1 Healthy 
- Container nimbusdesk-hw3-app-1 Healthy 
- Container nimbusdesk-hw3-phoenix-1 Healthy 
+    "tickets_total": 4
 app: http://localhost:8000   traces (Phoenix): http://localhost:6006
- Container nimbusdesk-hw3-tools-run-6917a97edaf6 Creating 
- Container nimbusdesk-hw3-tools-run-6917a97edaf6 Created 
 {
  "process_restarted": true,
  "dialog_messages_kept": true,

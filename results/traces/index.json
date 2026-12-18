@@ -1,45 +1,45 @@
 {
- "at": "2026-12-12T14:02:52.028232+00:00",
+ "at": "2026-12-18T09:33:12.527156+00:00",
  "traces": {
   "normal_answer": {
-   "request_id": "b689437c-4134-4515-aa9d-62b797c45d66",
-   "trace_id": "57cd5c64f14efeee46498a11892322bd",
+   "request_id": "0c361d96-dda8-4f8b-9ebd-4660b81211e7",
+   "trace_id": "12c5fc1a1dba37a1b7887c15f47c970f",
    "status": "completed",
    "stop_reason": "final_answer",
    "question": "Сколько дней хранится корзина на Team?",
-   "answer": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v2]",
+   "answer": "На тарифе Team корзина хранит удалённые файлы **30 дней**. После истечения срока восстановить файлы средствами NimbusDesk нельзя. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока. [deleted_retention v2]",
    "in_phoenix": true
   },
   "multi_tool": {
-   "request_id": "8c0a8743-8a80-4556-9a97-9723fd88f208",
-   "trace_id": "f65d42f65794bf1d7af4419f99a19e86",
+   "request_id": "68250bc8-c4be-4032-8dcd-69988a28be2d",
+   "trace_id": "b84b2ee6625f7f91a67b6491ec29128a",
    "status": "completed",
    "stop_reason": "final_answer",
    "question": "Есть ли сейчас проблема с загрузкой у нас?",
-   "answer": "По данным API, текущий тариф вашей организации — Team (регион eu, занято 480 из 500 ГиБ). Статус сервиса upload в регионе eu: degraded, инцидент INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.",
+   "answer": "Да, сейчас есть проблема. В регионе EU сервис загрузки работает в деградированном режиме: увеличено время загрузки файлов. По данным инцидента INC-17, потерь данных не обнаружено.\n\nТакже обратите внимание: хранилище вашей организации Aurora заполнено на 480 из 500 ГиБ. Если вы собираетесь загружать ",
    "in_phoenix": true
   },
   "recovery_after_errors": {
-   "request_id": "161be9c4-cc93-4caf-a26c-a0e9ad4a1f77",
-   "trace_id": "741ce519c4c9ccc9d4a7316fa61274b1",
+   "request_id": "4892f3cc-ab8d-4cd8-a43a-77293f1c25bb",
+   "trace_id": "7e292c7a151a3b79dcbe42114fa9cfbf",
    "status": "completed",
    "stop_reason": "final_answer",
    "question": "Сколько версий файла хранит Team?",
-   "answer": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. [version_history v1]",
+   "answer": "По правилам тарифа Team хранится **30 последних версий** одного файла [version_history v1]. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору [version_history v1].\n\nЕсли нужно, могу проверить, какой тариф у вашей организации.",
    "in_phoenix": true
   },
   "tool_retry": {
-   "request_id": "1ab7b59c-b6fc-4eb9-b32e-c33ffc99895d",
-   "trace_id": "0746e2b82e5ebf6b8a61484be2458d04",
+   "request_id": "a5add694-9b99-48b8-82ad-4edb613a32af",
+   "trace_id": "1c82171218fa34b774687ae88af744c1",
    "status": "completed",
    "stop_reason": "final_answer",
    "question": "Какой у моей организации сейчас тариф?",
-   "answer": "По данным API, текущий тариф вашей организации — Team (регион eu, занято 480 из 500 ГиБ). Организация Aurora запретила публичные ссылки внутренним правилом, хотя тариф Team технически поддерживает их. Обмен разрешён через внутренний доступ. [aurora_rules v1]",
+   "answer": "Сейчас у вашей организации **Aurora** тариф **Team** (регион EU). Занято 480 ГиБ из 500 ГиБ.\n\nКвота для тарифа Team составляет 500 ГиБ [storage_quota v1]. Новые загрузки блокируются при её исчерпании, чтение ранее сохранённых файлов остаётся доступным [storage_quota v1].",
    "in_phoenix": true
   },
   "step_limit": {
-   "request_id": "95c94366-56df-4151-bd71-8bab9588dac0",
-   "trace_id": "313919aebb110492f1dd28bf3823ac5e",
+   "request_id": "080403b5-3112-456c-b7f8-e4efa05f9d54",
+   "trace_id": "43279e28dcaa3d2f4c7987d7683a71f0",
    "status": "limit_exceeded",
    "stop_reason": "step_limit",
    "question": "Какой у нас тариф?",
@@ -47,12 +47,12 @@
    "in_phoenix": true
   },
   "client_cancel": {
-   "request_id": "8acb337e-ea81-48fc-aff5-e02829fc459d",
-   "trace_id": "a72210fd7dd3a2d595baf1dd5a5d2f2b",
+   "request_id": "4f5d1909-4910-414d-b6b4-ffd2249618ef",
+   "trace_id": "6488d6a41f0ef229a84139e23011e066",
    "status": "cancelled",
    "stop_reason": "client_disconnect",
    "question": "Сколько дней хранится корзина на Team?",
-   "answer": "Корзина хранит удалённые файлы: Starter — ",
+   "answer": "На тарифе Team корзина хранит удалённые файлы **",
    "in_phoenix": true
   }
  }

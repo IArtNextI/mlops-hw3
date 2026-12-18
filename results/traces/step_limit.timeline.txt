@@ -1,17 +1,17 @@
-request 95c94366-56df-4151-bd71-8bab9588dac0 status=limit_exceeded stop=step_limit ttft=Nonems dur=32ms trace=313919aebb110492f1dd28bf3823ac5e
-- POST /v1/dialogs/{dialog_id}/messages [UNSET] 37.5ms 
-  - fastapi.dependencies [UNSET] 0.5ms 
-  - fastapi.endpoint [UNSET] 2.0ms 
-    - agent.request [ERROR] 35.2ms status=limit_exceeded stop_reason=step_limit
-      - history.load [UNSET] 0.6ms 
-      - memory.retrieve [UNSET] 1.4ms 
-      - tool.search_knowledge [UNSET] 3.1ms actor=pipeline status=ok attempts=1
-      - context.build [UNSET] 0.2ms 
-      - llm.call [UNSET] 2.3ms step=0 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12); tokens estimated locally
-      - tool.get_account [UNSET] 4.4ms actor=model status=ok attempts=1
-      - llm.call [UNSET] 2.4ms step=1 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12); tokens estimated locally
-      - tool.get_account [ERROR] 0.1ms actor=model status=rejected attempts=1 error_code=duplicate_call
-      - llm.call [UNSET] 2.5ms step=2 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12); tokens estimated locally
-      - tool.get_account [ERROR] 0.1ms actor=model status=rejected attempts=1 error_code=duplicate_call
-      - llm.call [UNSET] 3.0ms step=3 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12); tokens estimated locally
-      - result.commit [UNSET] 2.3ms status=limit_exceeded
+request 080403b5-3112-456c-b7f8-e4efa05f9d54 status=limit_exceeded stop=step_limit ttft=Nonems dur=134ms trace=43279e28dcaa3d2f4c7987d7683a71f0
+- POST /v1/dialogs/{dialog_id}/messages [UNSET] 163.4ms 
+  - fastapi.dependencies [UNSET] 2.5ms 
+  - fastapi.endpoint [UNSET] 10.2ms 
+    - agent.request [ERROR] 148.9ms status=limit_exceeded stop_reason=step_limit
+      - history.load [UNSET] 2.7ms 
+      - memory.retrieve [UNSET] 5.1ms 
+      - tool.search_knowledge [UNSET] 11.1ms actor=pipeline status=ok attempts=1
+      - context.build [UNSET] 1.7ms 
+      - llm.call [UNSET] 12.7ms step=0 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12); tokens estimated locally
+      - tool.get_account [UNSET] 22.0ms actor=model status=ok attempts=1
+      - llm.call [UNSET] 13.9ms step=1 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12); tokens estimated locally
+      - tool.get_account [ERROR] 0.3ms actor=model status=rejected attempts=1 error_code=duplicate_call
+      - llm.call [UNSET] 13.3ms step=2 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12); tokens estimated locally
+      - tool.get_account [ERROR] 0.4ms actor=model status=rejected attempts=1 error_code=duplicate_call
+      - llm.call [UNSET] 13.3ms step=3 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12); tokens estimated locally
+      - result.commit [UNSET] 12.0ms status=limit_exceeded

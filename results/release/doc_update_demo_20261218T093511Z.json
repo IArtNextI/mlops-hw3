@@ -1,0 +1,78 @@
+{
+ "at": "2026-12-18T09:35:02.935970+00:00",
+ "steps": [
+  {
+   "step": "v1 ingested",
+   "seed": {
+    "inserted": 1,
+    "updated": 0,
+    "unchanged": 27
+   },
+   "chunks": [
+    [
+     "zz_update_demo@v1#0",
+     true
+    ]
+   ],
+   "answer": "Тестовый лимит шуршания составляет 10 единиц. [zz_update_demo v1]",
+   "sources": [
+    {
+     "document_id": "zz_update_demo",
+     "version": 1,
+     "title": "Тестовый лимит шуршания"
+    }
+   ]
+  },
+  {
+   "step": "v2 ingested, v1 obsolete",
+   "seed": {
+    "inserted": 1,
+    "updated": 0,
+    "unchanged": 28
+   },
+   "chunks": [
+    [
+     "zz_update_demo@v1#0",
+     false
+    ],
+    [
+     "zz_update_demo@v2#0",
+     true
+    ]
+   ],
+   "answer": "Тестовый лимит шуршания составляет 20 единиц. [zz_update_demo v2]",
+   "sources": [
+    {
+     "document_id": "zz_update_demo",
+     "version": 2,
+     "title": "Тестовый лимит шуршания"
+    }
+   ]
+  },
+  {
+   "step": "same version re-indexed",
+   "seed": {
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 29
+   },
+   "index": {
+    "chunks_inserted": 0,
+    "chunks_unchanged": 29,
+    "chunks_removed": 0,
+    "vectors_upserted": 0,
+    "vectors_metadata_synced": 0,
+    "vector_error": null,
+    "vectors_removed": 0
+   },
+   "vectors_before": 29,
+   "vectors_after": 29
+  }
+ ],
+ "checks": {
+  "v1_answer_uses_v1": true,
+  "v2_answer_uses_v2_only": true,
+  "old_chunks_inactive": true,
+  "reindex_no_duplicates": true
+ }
+}

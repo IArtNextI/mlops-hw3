@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 # Regenerates every artefact referenced in reports/REPORT.md on the current code.
-# Uses whatever LLM is configured in .env (the simulator by default). Requires: make up && make seed.
+# Uses the LLM configured in .env (the simulator by default; with a real provider eval and load are paid).
+# The quota experiment always runs on the simulator. Requires: make up && make seed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 D=results/diagnostics
 mkdir -p "$D"
 tools() { docker compose run --rm -T tools python -m "$@"; }
 log() { echo; echo "### $*"; }
+LABEL=$(sed -n 's/^LLM_MODEL=//p' .env)   # load runs are named after the model
+SIM="LLM_PROVIDER=sim LLM_MODEL=nimbus-sim-1 LLM_BASE_URL=http://llm-sim:8200/v1 LLM_API_KEY="
+sim_up() { env $SIM "$@" docker compose up -d --wait llm-sim app; }
+sim_load() { env $SIM docker compose run --rm -T tools python -m nimbus_eval.load --config baseline --levels 1,4,8 --label "$1" | tail -1; }
 
 log "seed twice (second run must create nothing)"
 { make seed | tail -n +2; make seed | tail -n +2; } > "$D/seed_twice.txt" 2>&1
@@ -21,17 +26,17 @@ log "evaluation: 2 runs per config"
 make eval CONFIG=baseline RUNS=2 | tail -1
 make eval CONFIG=candidate RUNS=2 | tail -1
 log "load: both configs at 1/4/8"
-tools nimbus_eval.load --config baseline --levels 1,4,8 --label sim | tail -1
-tools nimbus_eval.load --config candidate --levels 1,4,8 --label sim | tail -1
+tools nimbus_eval.load --config baseline --levels 1,4,8 --label "$LABEL" | tail -1
+tools nimbus_eval.load --config candidate --levels 1,4,8 --label "$LABEL" | tail -1
 log "provider quota simulation (2 concurrent calls): app cap 4, then cap 2"
-SIM_MAX_CONCURRENCY=2 docker compose up -d --wait llm-sim
-tools nimbus_eval.load --config baseline --levels 1,4,8 --label sim-quota2 | tail -1
-SIM_MAX_CONCURRENCY=2 NIMBUS_MAX_CONCURRENT_LLM=2 docker compose up -d --wait llm-sim app
-tools nimbus_eval.load --config baseline --levels 1,4,8 --label sim-quota2-capped2 | tail -1
+sim_up SIM_MAX_CONCURRENCY=2
+sim_load sim-quota2
+sim_up SIM_MAX_CONCURRENCY=2 NIMBUS_MAX_CONCURRENT_LLM=2
+sim_load sim-quota2-capped2
 docker compose up -d --wait llm-sim app
 log "comparison against release/criteria.yaml"
 B=$(ls -d results/eval/baseline/*/ | tail -1); C=$(ls -d results/eval/candidate/*/ | tail -1)
-L=$(ls -d results/load/baseline/*-sim/ | tail -1)
+L=$(ls -d results/load/candidate/*-"$LABEL"/ | tail -1)
 docker compose run --rm -T tools python -m nimbus_eval.compare --baseline "$B" --candidate "$C" --load-summary "$L/summary.json" | tail -4
 log "traces, document update, switch + rollback"
 make traces | tail -1

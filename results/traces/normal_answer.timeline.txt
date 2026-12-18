@@ -1,11 +1,11 @@
-request b689437c-4134-4515-aa9d-62b797c45d66 status=completed stop=final_answer ttft=208ms dur=342ms trace=57cd5c64f14efeee46498a11892322bd
-- POST /v1/dialogs/{dialog_id}/messages [UNSET] 353.1ms 
-  - fastapi.dependencies [UNSET] 0.8ms 
-  - fastapi.endpoint [UNSET] 3.9ms 
-    - agent.request [UNSET] 347.1ms status=completed stop_reason=final_answer
-      - history.load [UNSET] 1.7ms 
-      - memory.retrieve [UNSET] 3.8ms 
-      - tool.search_knowledge [UNSET] 5.6ms actor=pipeline status=ok attempts=1
-      - context.build [UNSET] 0.3ms 
-      - llm.call [UNSET] 309.8ms step=0 attempt=1 prompt=3385 completion=64 provider_ttft_ms=137.2 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12)
-      - result.commit [UNSET] 4.0ms status=completed
+request 0c361d96-dda8-4f8b-9ebd-4660b81211e7 status=completed stop=final_answer ttft=1167ms dur=1398ms trace=12c5fc1a1dba37a1b7887c15f47c970f
+- POST /v1/dialogs/{dialog_id}/messages [UNSET] 1426.9ms 
+  - fastapi.dependencies [UNSET] 1.9ms 
+  - fastapi.endpoint [UNSET] 9.7ms 
+    - agent.request [UNSET] 1413.9ms status=completed stop_reason=final_answer
+      - history.load [UNSET] 2.6ms 
+      - memory.retrieve [UNSET] 4.1ms 
+      - tool.search_knowledge [UNSET] 10.8ms actor=pipeline status=ok attempts=1
+      - context.build [UNSET] 0.7ms 
+      - llm.call [UNSET] 1361.4ms step=0 attempt=1 prompt=3313 completion=98 provider_ttft_ms=1098.6 queue_ms=0.0 cost_status=estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)
+      - result.commit [UNSET] 12.7ms status=completed

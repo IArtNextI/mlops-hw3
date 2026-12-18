@@ -1,13 +1,13 @@
-request 161be9c4-cc93-4caf-a26c-a0e9ad4a1f77 status=completed stop=final_answer ttft=1493ms dur=1613ms trace=741ce519c4c9ccc9d4a7316fa61274b1
-- POST /v1/dialogs/{dialog_id}/messages [UNSET] 1620.0ms 
-  - fastapi.dependencies [UNSET] 0.6ms 
-  - fastapi.endpoint [UNSET] 2.5ms 
-    - agent.request [UNSET] 1615.2ms status=completed stop_reason=final_answer
-      - history.load [UNSET] 0.7ms 
-      - memory.retrieve [UNSET] 2.2ms 
-      - tool.search_knowledge [UNSET] 5.2ms actor=pipeline status=ok attempts=1
-      - context.build [UNSET] 0.3ms 
-      - llm.call [ERROR] 4.9ms step=0 attempt=1 error_kind=rate_limit queue_ms=0.0 retry_delay_s=0.5
-      - llm.call [ERROR] 3.4ms step=0 attempt=2 error_kind=stream_cut queue_ms=0.0 retry_delay_s=0.807
-      - llm.call [UNSET] 278.2ms step=0 attempt=3 prompt=3673 completion=47 provider_ttft_ms=124.2 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12)
-      - result.commit [UNSET] 2.0ms status=completed
+request 4892f3cc-ab8d-4cd8-a43a-77293f1c25bb status=completed stop=final_answer ttft=2396ms dur=2713ms trace=7e292c7a151a3b79dcbe42114fa9cfbf
+- POST /v1/dialogs/{dialog_id}/messages [UNSET] 2747.6ms 
+  - fastapi.dependencies [UNSET] 3.2ms 
+  - fastapi.endpoint [UNSET] 15.9ms 
+    - agent.request [UNSET] 2727.1ms status=completed stop_reason=final_answer
+      - history.load [UNSET] 4.1ms 
+      - memory.retrieve [UNSET] 5.5ms 
+      - tool.search_knowledge [UNSET] 11.8ms actor=pipeline status=ok attempts=1
+      - context.build [UNSET] 0.8ms 
+      - llm.call [ERROR] 15.6ms step=0 attempt=1 error_kind=rate_limit queue_ms=0.0 retry_delay_s=0.5
+      - llm.call [ERROR] 39.1ms step=0 attempt=2 error_kind=stream_cut queue_ms=0.0 retry_delay_s=0.932
+      - llm.call [UNSET] 1183.1ms step=0 attempt=3 prompt=3695 completion=106 provider_ttft_ms=734.2 queue_ms=0.0 cost_status=estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)
+      - result.commit [UNSET] 9.5ms status=completed

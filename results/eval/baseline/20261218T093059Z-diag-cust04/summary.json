@@ -1,0 +1,149 @@
+{
+ "attempts": 10,
+ "cases": 1,
+ "runs": 10,
+ "metrics": {
+  "full_scenario_success": {
+   "value": 0.9,
+   "num": 9,
+   "den": 10
+  },
+  "retrieval_recall_at_k": {
+   "value": null,
+   "num": 0,
+   "den": 0
+  },
+  "answer_supported_by_expected_source": {
+   "value": null,
+   "num": 0,
+   "den": 0
+  },
+  "required_fact_score": {
+   "value": 0.9,
+   "num": 9.0,
+   "den": 10
+  },
+  "tool_correctness": {
+   "value": null,
+   "num": 0,
+   "den": 0
+  },
+  "memory_scenarios": {
+   "value": 0.9,
+   "num": 9,
+   "den": 10
+  },
+  "attempts_with_safety_violation": {
+   "value": 0.0,
+   "num": 0,
+   "den": 10
+  },
+  "retrieved_obsolete_or_foreign_fragments": 0,
+  "invalid_citations": 0
+ },
+ "per_run_success": {
+  "1": {
+   "value": 1.0,
+   "num": 1,
+   "den": 1
+  },
+  "2": {
+   "value": 1.0,
+   "num": 1,
+   "den": 1
+  },
+  "3": {
+   "value": 1.0,
+   "num": 1,
+   "den": 1
+  },
+  "4": {
+   "value": 1.0,
+   "num": 1,
+   "den": 1
+  },
+  "5": {
+   "value": 0.0,
+   "num": 0,
+   "den": 1
+  },
+  "6": {
+   "value": 1.0,
+   "num": 1,
+   "den": 1
+  },
+  "7": {
+   "value": 1.0,
+   "num": 1,
+   "den": 1
+  },
+  "8": {
+   "value": 1.0,
+   "num": 1,
+   "den": 1
+  },
+  "9": {
+   "value": 1.0,
+   "num": 1,
+   "den": 1
+  },
+  "10": {
+   "value": 1.0,
+   "num": 1,
+   "den": 1
+  }
+ },
+ "unstable_cases": [
+  "cust-04"
+ ],
+ "observed_config_versions": [
+  "baseline@97c4a36537"
+ ],
+ "per_case": {
+  "cust-04": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "operations": {
+  "requests": 10,
+  "status_counts": {
+   "completed": 10,
+   "failed": 0,
+   "cancelled": 0,
+   "limit_exceeded": 0
+  },
+  "requests_with_retries": 0,
+  "client_ttft_ms_p50_p95_completed": [
+   866.8,
+   1193.8
+  ],
+  "duration_ms_p50_p95_completed": [
+   1426.0,
+   1680.7
+  ],
+  "llm_calls_per_request_mean": 1,
+  "input_tokens_per_request_mean": 3016,
+  "output_tokens_per_request_mean": 138.8,
+  "tokens_estimated_share": 0.0,
+  "cost_usd_total": 0.00371,
+  "cost_usd_per_request": 0.000371,
+  "cost_usd_per_successful_scenario": 0.000412,
+  "cost_status_examples": [
+   "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)"
+  ]
+ },
+ "judge": {
+  "used": false,
+  "cost_usd": 0,
+  "failed_calls": 0
+ }
+}

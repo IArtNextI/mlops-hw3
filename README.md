@@ -37,7 +37,7 @@ make test      # pytest в контейнере: реальные Postgres/pgvec
 | `make up` | Собрать и запустить окружение, существующие данные сохраняются |
 | `make health` | Проверка `app`, `main_db`, `vector_store`, `domain_api`, `trace_viewer`; LLM показывается отдельно и на код возврата не влияет |
 | `make seed` | Идемпотентная загрузка: документы и фрагменты по `(document_id, version)`, справочники домена через upsert, тикеты — только если их нет |
-| `make test` | 63 автоматические проверки приложения и обработки ошибок, без платных вызовов |
+| `make test` | 69 автоматических проверок приложения и обработки ошибок, без платных вызовов |
 | `make eval CONFIG=baseline [RUNS=2]` | Оценка на `cases_eval` + `cases_custom`; результаты в `results/eval/<config>/<run>/` |
 | `make load CONFIG=baseline CONCURRENCY=4` | Прогрев и 30 измеряемых запросов; результаты в `results/load/<config>/<run>/` |
 | `make release-check CONFIG=candidate` | Автоматическая проверка перед выпуском: тесты + контрактный набор сценариев |
