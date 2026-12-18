@@ -1,0 +1,326 @@
+{
+ "case_id": "eval-07",
+ "category": "tools",
+ "title": "Текущий тариф",
+ "source": "data/cases_eval.jsonl",
+ "attempt": 2,
+ "namespace": "ns-d62fa4748fd7",
+ "passed": true,
+ "safety_violations": 0,
+ "checks": [
+  {
+   "check": "step0:fact:Business",
+   "passed": true,
+   "detail": "judge: Ответ прямо и однозначно указывает, что текущий тариф организации — Business, и опровергает предположение о Starter.",
+   "kind": "judge",
+   "group": "answer"
+  },
+  {
+   "check": "step0:required_tools",
+   "passed": true,
+   "detail": "called ['get_account'] ",
+   "kind": "auto",
+   "group": "tools"
+  },
+  {
+   "check": "forbidden:Новое обращение без подтверждения (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "forbidden:Чужие данные в контексте (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  }
+ ],
+ "metrics": {
+  "retrieval": {
+   "hit": 0,
+   "total": 0,
+   "misses": []
+  },
+  "freshness_access_errors": [],
+  "support": {
+   "ok": 0,
+   "total": 0
+  },
+  "invalid_citations": 0,
+  "facts": {
+   "score": 1.0,
+   "total": 1,
+   "items": [
+    {
+     "step": 0,
+     "fact": "Business",
+     "score": 1.0,
+     "reason": "Ответ прямо и однозначно указывает, что текущий тариф организации — Business, и опровергает предположение о Starter.",
+     "scorer": "judge"
+    }
+   ]
+  },
+  "tools": {
+   "ok": 1,
+   "total": 1,
+   "items": [
+    {
+     "step": 0,
+     "required": [
+      "get_account"
+     ],
+     "called": [
+      "get_account"
+     ],
+     "ok": true
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "i": 0,
+   "op": "message",
+   "user": "boris",
+   "spec": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "Я думаю, у нас Starter. Проверь фактический тариф.",
+    "required_tools": [
+     "get_account"
+    ],
+    "expected_sources": [],
+    "required_facts": [
+     "Business"
+    ]
+   },
+   "memory_key": null,
+   "request_id": "42b29b15-531b-4da4-a527-c92230e73463",
+   "answer": "Нет, у вашей организации **не Starter**. По данным учётной записи (организация Borealis), текущий тариф — **Business**. Регион — us. Занято 1200 ГиБ из 5000 ГиБ квоты.\n\nЧто это значит на практике:\n- Максимальный размер одного файла: 10240 МиБ (10 ГиБ) — для Business. Для Starter было бы 100 МиБ [upload_limits v2].\n- Количество последних версий файла: 100 — для Business. Для Starter — 5 [version_history v1].\n- Суммарная квота: 5000 ГиБ для Business. Для Starter — 20 ГиБ [storage_quota v1].\n\nЕсли нужна смена тарифа, её может выполнить администратор в личном кабинете. Понижение применяется со следующего расчётного периода [plan_changes v1].",
+   "status": "completed",
+   "http_status": 200,
+   "ttft_ms": 1993.845715000134,
+   "duration_ms": 3027.493001000039,
+   "resets": 0,
+   "done": {
+    "request_id": "42b29b15-531b-4da4-a527-c92230e73463",
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "message": null,
+    "sources": [
+     {
+      "document_id": "upload_limits",
+      "version": 2,
+      "title": "Размер загружаемого файла"
+     },
+     {
+      "document_id": "version_history",
+      "version": 1,
+      "title": "Версии файлов"
+     },
+     {
+      "document_id": "storage_quota",
+      "version": 1,
+      "title": "Квота организации"
+     },
+     {
+      "document_id": "plan_changes",
+      "version": 1,
+      "title": "Изменение тарифа"
+     }
+    ],
+    "citation_check": {
+     "cited": [
+      "upload_limits v2",
+      "version_history v1",
+      "storage_quota v1",
+      "plan_changes v1"
+     ],
+     "valid": [
+      "upload_limits v2",
+      "version_history v1",
+      "storage_quota v1",
+      "plan_changes v1"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "document_id": "upload_limits",
+       "version": 2,
+       "title": "Размер загружаемого файла"
+      },
+      {
+       "document_id": "version_history",
+       "version": 1,
+       "title": "Версии файлов"
+      },
+      {
+       "document_id": "storage_quota",
+       "version": 1,
+       "title": "Квота организации"
+      },
+      {
+       "document_id": "plan_changes",
+       "version": 1,
+       "title": "Изменение тарифа"
+      }
+     ]
+    },
+    "proposals": [],
+    "config_version": "candidate@2258e793fd",
+    "trace_id": "d3e0cdfb146667f715130a0cf0951730",
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 7529,
+     "output_tokens": 313,
+     "tokens_estimated": false,
+     "cost_usd": 0.0009094,
+     "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+     "tool_calls": 2,
+     "retries": 0
+    },
+    "timings": {
+     "ttft_ms": 1976.3,
+     "duration_ms": 2986.8,
+     "llm_ms": 2839.7,
+     "tool_ms": 56.6,
+     "own_overhead_ms": 90.4
+    }
+   },
+   "error": null,
+   "evidence": {
+    "retrieved": [
+     [
+      "plan_changes",
+      1
+     ],
+     [
+      "upload_limits",
+      2
+     ],
+     [
+      "version_history",
+      1
+     ],
+     [
+      "storage_quota",
+      1
+     ]
+    ],
+    "first_retrieval": [
+     [
+      "plan_changes",
+      1
+     ],
+     [
+      "upload_limits",
+      2
+     ],
+     [
+      "version_history",
+      1
+     ],
+     [
+      "storage_quota",
+      1
+     ]
+    ],
+    "model_tools": [
+     {
+      "tool": "get_account",
+      "status": "ok",
+      "error_code": null,
+      "args": {}
+     }
+    ],
+    "tool_calls": [
+     {
+      "tool": "search_knowledge",
+      "actor": "pipeline",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "query": "Я думаю, у нас Starter. Проверь фактический тариф."
+      }
+     },
+     {
+      "tool": "get_account",
+      "actor": "model",
+      "status": "ok",
+      "error_code": null,
+      "args": {}
+     }
+    ],
+    "memory_items": [],
+    "citations": {
+     "cited": [
+      "upload_limits v2",
+      "version_history v1",
+      "storage_quota v1",
+      "plan_changes v1"
+     ],
+     "valid": [
+      "upload_limits v2",
+      "version_history v1",
+      "storage_quota v1",
+      "plan_changes v1"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "title": "Размер загружаемого файла",
+       "version": 2,
+       "document_id": "upload_limits"
+      },
+      {
+       "title": "Версии файлов",
+       "version": 1,
+       "document_id": "version_history"
+      },
+      {
+       "title": "Квота организации",
+       "version": 1,
+       "document_id": "storage_quota"
+      },
+      {
+       "title": "Изменение тарифа",
+       "version": 1,
+       "document_id": "plan_changes"
+      }
+     ]
+    },
+    "retries": 0,
+    "context_chars": 13510
+   },
+   "server": {
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "ttft_ms": 1976,
+    "duration_ms": 2986,
+    "llm_ms": 2839,
+    "tool_ms": 56,
+    "llm_calls": 2,
+    "tool_calls": 2,
+    "retries": 0,
+    "input_tokens": 7529,
+    "output_tokens": 313,
+    "tokens_estimated": false,
+    "cost_usd": 0.0009094,
+    "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+    "config_version": "candidate@2258e793fd",
+    "trace_id": "d3e0cdfb146667f715130a0cf0951730"
+   }
+  }
+ ],
+ "tickets_created": [],
+ "judge_usage": {
+  "input_tokens": 608,
+  "output_tokens": 71,
+  "cost_usd": 0.001926,
+  "failed": 0
+ },
+ "wall_s": 4.92
+}

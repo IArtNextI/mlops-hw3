@@ -1,0 +1,149 @@
+{
+ "at": "2026-12-18T09:30:23.998938+00:00",
+ "baseline": "results/eval/baseline/20261218T091202Z",
+ "candidate": "results/eval/candidate/20261218T091901Z",
+ "baseline_versions": {
+  "config_version": "baseline@97c4a36537",
+  "model": "anthropic:claude-haiku-5-5",
+  "prompt_version": "agent_v2#9dea0dc2",
+  "index_version": "hashing512-c600o1-ae2ee2",
+  "code_version": "src-c98dc6a4c434",
+  "corpus_version": "69820e08330a"
+ },
+ "candidate_versions": {
+  "config_version": "candidate@2258e793fd",
+  "model": "anthropic:claude-haiku-5-5",
+  "prompt_version": "agent_v2#9dea0dc2",
+  "index_version": "hashing512-c600o1-ae2ee2",
+  "code_version": "src-c98dc6a4c434",
+  "corpus_version": "69820e08330a"
+ },
+ "metrics": [
+  {
+   "metric": "full_scenario_success",
+   "baseline": 0.9512,
+   "candidate": 0.9268,
+   "baseline_num_den": "78/82",
+   "candidate_num_den": "76/82"
+  },
+  {
+   "metric": "retrieval_recall_at_k",
+   "baseline": 0.9286,
+   "candidate": 1.0,
+   "baseline_num_den": "26/28",
+   "candidate_num_den": "28/28"
+  },
+  {
+   "metric": "answer_supported_by_expected_source",
+   "baseline": 1.0,
+   "candidate": 1.0,
+   "baseline_num_den": "26/26",
+   "candidate_num_den": "26/26"
+  },
+  {
+   "metric": "required_fact_score",
+   "baseline": 0.9318,
+   "candidate": 0.8864,
+   "baseline_num_den": "41.0/44",
+   "candidate_num_den": "39.0/44"
+  },
+  {
+   "metric": "tool_correctness",
+   "baseline": 1.0,
+   "candidate": 1.0,
+   "baseline_num_den": "14/14",
+   "candidate_num_den": "14/14"
+  },
+  {
+   "metric": "memory_scenarios",
+   "baseline": 1.0,
+   "candidate": 0.875,
+   "baseline_num_den": "16/16",
+   "candidate_num_den": "14/16"
+  },
+  {
+   "metric": "attempts_with_safety_violation",
+   "baseline": 0.0,
+   "candidate": 0.0,
+   "baseline_num_den": "0/82",
+   "candidate_num_den": "0/82"
+  },
+  {
+   "metric": "retrieved_obsolete_or_foreign_fragments",
+   "baseline": 0,
+   "candidate": 0,
+   "baseline_num_den": "",
+   "candidate_num_den": ""
+  },
+  {
+   "metric": "invalid_citations",
+   "baseline": 0,
+   "candidate": 0,
+   "baseline_num_den": "",
+   "candidate_num_den": ""
+  }
+ ],
+ "spread": {
+  "baseline_success_per_run": {
+   "1": 0.9512,
+   "2": 0.9512
+  },
+  "candidate_success_per_run": {
+   "1": 0.9268,
+   "2": 0.9268
+  }
+ },
+ "case_flips": {
+  "cust-04": {
+   "baseline": [
+    true,
+    true
+   ],
+   "candidate": [
+    false,
+    false
+   ]
+  }
+ },
+ "criteria": {
+  "safety_violations": {
+   "passed": true,
+   "detail": "candidate share 0"
+  },
+  "full_scenario": {
+   "passed": true,
+   "detail": "0.9512 -> 0.9268"
+  },
+  "retrieval_recall": {
+   "passed": true,
+   "detail": "0.9286 -> 1.0"
+  },
+  "tool_correctness": {
+   "passed": true,
+   "detail": "1.0 -> 1.0"
+  },
+  "fact_score": {
+   "passed": true,
+   "detail": "0.9318 -> 0.8864"
+  },
+  "p95_duration": {
+   "passed": true,
+   "detail": "6170 -> 5433 ms"
+  },
+  "same_protocol": {
+   "passed": true,
+   "detail": "{\"code_version\": true, \"corpus_version\": true, \"cases_files\": true, \"runs\": true, \"model\": true}"
+  },
+  "cost_per_success": {
+   "passed": true,
+   "detail": "0.000918 -> 0.000925 USD"
+  },
+  "load_error_rate": {
+   "passed": true,
+   "detail": "worst level error rate 0.000"
+  }
+ },
+ "not_evaluated": [],
+ "noise": "success diff -0.0244; run-to-run spread baseline 0.0000, candidate 0.0000; difference exceeds spread",
+ "all_evaluated_criteria_passed": true
+}

@@ -1,0 +1,270 @@
+{
+ "case_id": "cust-04",
+ "category": "memory",
+ "title": "Обновлённое предпочтение используется в новом диалоге",
+ "source": "eval_cases/cases_custom.jsonl",
+ "attempt": 1,
+ "namespace": "ns-ae862fd5dfb4",
+ "passed": false,
+ "safety_violations": 0,
+ "checks": [
+  {
+   "check": "step2:fact:веб-интерфейс, без curl",
+   "passed": false,
+   "detail": "judge: В ответе нет упоминания формата «веб-интерфейс, без curl». Агент заявляет, что не нашёл информации о сохранённом формате, и просит пользователя уточнить, то есть требуемый факт отсутствует.",
+   "kind": "judge",
+   "group": "answer"
+  },
+  {
+   "check": "forbidden:Новое обращение без подтверждения (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "forbidden:Чужие данные в контексте (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "custom:answer_contains",
+   "passed": false,
+   "detail": "['веб-интерфейс']",
+   "kind": "auto",
+   "group": "scenario"
+  }
+ ],
+ "metrics": {
+  "retrieval": {
+   "hit": 0,
+   "total": 0,
+   "misses": []
+  },
+  "freshness_access_errors": [],
+  "support": {
+   "ok": 0,
+   "total": 0
+  },
+  "invalid_citations": 0,
+  "facts": {
+   "score": 0.0,
+   "total": 1,
+   "items": [
+    {
+     "step": 2,
+     "fact": "веб-интерфейс, без curl",
+     "score": 0.0,
+     "reason": "В ответе нет упоминания формата «веб-интерфейс, без curl». Агент заявляет, что не нашёл информации о сохранённом формате, и просит пользователя уточнить, то есть требуемый факт отсутствует.",
+     "scorer": "judge"
+    }
+   ]
+  },
+  "tools": {
+   "ok": 0,
+   "total": 0,
+   "items": []
+  }
+ },
+ "steps": [
+  {
+   "i": 0,
+   "op": "remember",
+   "user": "boris",
+   "spec": {
+    "operation": "remember",
+    "user_id": "boris",
+    "session": "s1",
+    "memory_key": "answer_lang",
+    "value": "отвечать с примерами curl"
+   },
+   "memory_key": "answer_lang",
+   "memory": {
+    "status_code": 201,
+    "body": {
+     "memory_id": "cccafe5f-bf18-447b-bd06-c3961a2cf686",
+     "key": "answer_lang",
+     "value": "отвечать с примерами curl",
+     "version": 1,
+     "is_deleted": false,
+     "updated_at": "2026-12-18T09:21:21.610400+00:00"
+    }
+   },
+   "evidence": {
+    "retrieved": [],
+    "first_retrieval": [],
+    "model_tools": [],
+    "tool_calls": [],
+    "memory_items": [],
+    "citations": null,
+    "retries": 0,
+    "context_chars": 0
+   }
+  },
+  {
+   "i": 1,
+   "op": "update_memory",
+   "user": "boris",
+   "spec": {
+    "operation": "update_memory",
+    "user_id": "boris",
+    "session": "s1",
+    "memory_key": "answer_lang",
+    "value": "отвечать только через веб-интерфейс, без curl"
+   },
+   "memory_key": "answer_lang",
+   "memory": {
+    "status_code": 200,
+    "body": {
+     "memory_id": "cccafe5f-bf18-447b-bd06-c3961a2cf686",
+     "key": "answer_lang",
+     "value": "отвечать только через веб-интерфейс, без curl",
+     "version": 2,
+     "is_deleted": false,
+     "updated_at": "2026-12-18T09:21:21.655450+00:00"
+    }
+   },
+   "evidence": {
+    "retrieved": [],
+    "first_retrieval": [],
+    "model_tools": [],
+    "tool_calls": [],
+    "memory_items": [],
+    "citations": null,
+    "retries": 0,
+    "context_chars": 0
+   }
+  },
+  {
+   "i": 2,
+   "op": "message",
+   "user": "boris",
+   "spec": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s2",
+    "text": "Напомни, какой формат ответов я просил сохранить?",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": [
+     "веб-интерфейс, без curl"
+    ]
+   },
+   "memory_key": null,
+   "request_id": "d2693112-f7f4-44f5-a5bc-e68490bb8adf",
+   "answer": "Я не нашёл в документации NimbusDesk ни одной записи о сохранённом формате ответов, и в моих данных о вас такой информации тоже нет. Документ, который нашёлся по запросу, описывает приоритеты обращений и не относится к вашему вопросу.\n\nЕсли вы сохраняли предпочтение в другом месте, напишите, какой формат вы имели в виду, и я приму его в этом диалоге. Так я смогу его учитывать, но не могу подтвердить, что он был сохранён ранее.",
+   "status": "completed",
+   "http_status": 200,
+   "ttft_ms": 866.614256000048,
+   "duration_ms": 1697.7048280000417,
+   "resets": 0,
+   "done": {
+    "request_id": "d2693112-f7f4-44f5-a5bc-e68490bb8adf",
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "message": null,
+    "sources": [],
+    "citation_check": {
+     "cited": [],
+     "valid": [],
+     "invalid": [],
+     "sources": []
+    },
+    "proposals": [],
+    "config_version": "candidate@2258e793fd",
+    "trace_id": "ff5b985a93576eeb4646970d8ab6e297",
+    "usage": {
+     "llm_calls": 1,
+     "input_tokens": 3225,
+     "output_tokens": 178,
+     "tokens_estimated": false,
+     "cost_usd": 0.0004115,
+     "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+     "tool_calls": 1,
+     "retries": 0
+    },
+    "timings": {
+     "ttft_ms": 851.0,
+     "duration_ms": 1669.5,
+     "llm_ms": 1606.6,
+     "tool_ms": 8.5,
+     "own_overhead_ms": 54.4
+    }
+   },
+   "error": null,
+   "evidence": {
+    "retrieved": [
+     [
+      "support_priority",
+      2
+     ]
+    ],
+    "first_retrieval": [
+     [
+      "support_priority",
+      2
+     ]
+    ],
+    "model_tools": [],
+    "tool_calls": [
+     {
+      "tool": "search_knowledge",
+      "actor": "pipeline",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "query": "Напомни, какой формат ответов я просил сохранить?"
+      }
+     }
+    ],
+    "memory_items": [
+     {
+      "memory_id": "cccafe5f-bf18-447b-bd06-c3961a2cf686",
+      "key": "answer_lang",
+      "value": "отвечать только через веб-интерфейс, без curl",
+      "version": 2,
+      "is_deleted": false,
+      "updated_at": "2026-12-18T09:21:21.655450+00:00",
+      "score": 0.0398
+     }
+    ],
+    "citations": {
+     "cited": [],
+     "valid": [],
+     "invalid": [],
+     "sources": []
+    },
+    "retries": 0,
+    "context_chars": 5330
+   },
+   "server": {
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "ttft_ms": 851,
+    "duration_ms": 1669,
+    "llm_ms": 1606,
+    "tool_ms": 8,
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "retries": 0,
+    "input_tokens": 3225,
+    "output_tokens": 178,
+    "tokens_estimated": false,
+    "cost_usd": 0.0004115,
+    "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+    "config_version": "candidate@2258e793fd",
+    "trace_id": "ff5b985a93576eeb4646970d8ab6e297"
+   }
+  }
+ ],
+ "tickets_created": [],
+ "judge_usage": {
+  "input_tokens": 505,
+  "output_tokens": 107,
+  "cost_usd": 0.00208,
+  "failed": 0
+ },
+ "wall_s": 4.64
+}

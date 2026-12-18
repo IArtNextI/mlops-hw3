@@ -1,0 +1,138 @@
+{
+ "config_name": "candidate",
+ "config_version": "candidate@2258e793fd",
+ "prompt_version": "agent_v2#9dea0dc2",
+ "tool_schema_version": "tools-1aa843a2",
+ "index_version": "hashing512-c600o1-ae2ee2",
+ "model": "anthropic:claude-haiku-5-5",
+ "git_commit": "ea410ca",
+ "resolved_config": {
+  "name": "candidate",
+  "description": "ONE change vs baseline: hybrid retrieval = pgvector cosine + PostgreSQL full-text (russian), fused by RRF.",
+  "llm": {
+   "provider": "anthropic",
+   "model": "claude-haiku-5-5",
+   "base_url": "https://api.anthropic.com",
+   "api_key_env": "LLM_API_KEY",
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "seed": 7,
+   "max_output_tokens": 600,
+   "timeout_s": 60.0,
+   "max_retries": 2,
+   "retry_base_delay_s": 0.5,
+   "retry_max_delay_s": 8.0
+  },
+  "prompt": {
+   "system_file": "prompts/agent_v2.md",
+   "version": "agent_v2"
+  },
+  "embedding": {
+   "provider": "hashing",
+   "dim": 512,
+   "model": null,
+   "base_url": null,
+   "api_key_env": null
+  },
+  "chunking": {
+   "max_chars": 600,
+   "overlap_sentences": 1
+  },
+  "retrieval": {
+   "mode": "hybrid",
+   "top_k": 4,
+   "min_score": 0.1,
+   "injection_policy": "label",
+   "rrf_k": 60
+  },
+  "memory": {
+   "top_k": 5,
+   "min_score": -1.0
+  },
+  "context": {
+   "max_input_tokens": 6000,
+   "history_max_turns": 6,
+   "max_doc_chars": 900
+  },
+  "agent": {
+   "max_llm_calls": 4,
+   "max_tool_calls": 6,
+   "max_identical_tool_calls": 1,
+   "request_deadline_s": 120.0,
+   "answer_buffer_chars": 40
+  },
+  "budgets": {
+   "max_concurrent_llm": 4,
+   "max_inflight_requests": 32,
+   "max_cost_usd_per_request": 0.05,
+   "max_provider_calls": 8
+  },
+  "tools": {
+   "read_timeout_s": 5.0,
+   "write_timeout_s": 5.0,
+   "read_retries": 2,
+   "write_retries": 2
+  },
+  "proposals": {
+   "ttl_minutes": 30
+  },
+  "pricing": {
+   "currency": "USD",
+   "models": {
+    "nimbus-sim-1": {
+     "input": 0.0,
+     "output": 0.0,
+     "source": "simulator, no cost",
+     "date": "2026-12-12"
+    },
+    "claude-haiku-5-5": {
+     "input": 0.1,
+     "output": 0.5,
+     "source": "anthropic.com/claude/haiku (prompts <=100K tokens)",
+     "date": "2026-12-12"
+    },
+    "claude-haiku-4-5": {
+     "input": 1.0,
+     "output": 5.0,
+     "source": "anthropic.com/news/claude-haiku-4-5; platform.claude.com pricing",
+     "date": "2026-12-12"
+    },
+    "gpt-4.1-mini": {
+     "input": 0.4,
+     "output": 1.6,
+     "source": "developers.openai.com/api/docs/models/gpt-4.1-mini",
+     "date": "2026-12-12"
+    }
+   }
+  }
+ },
+ "run_id": "20261218T091901Z",
+ "code_version": "src-c98dc6a4c434",
+ "corpus_version": "69820e08330a",
+ "cases_files": {
+  "data/cases_eval.jsonl": "c113962a3efc",
+  "eval_cases/cases_custom.jsonl": "49c005c44253"
+ },
+ "runs": 2,
+ "app_boot_id": "a90eb8fbc630",
+ "deployed_config": "baseline@97c4a36537",
+ "judge": {
+  "enabled": true,
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge_v1",
+  "params": {
+   "thinking": {
+    "type": "between_tools"
+   },
+   "max_output_tokens": 800
+  },
+  "price_usd_per_1m": {
+   "input": 2.0,
+   "output": 10.0
+  },
+  "scale": "0/1/2 -> 0/0.5/1"
+ },
+ "started_at": "2026-12-18T09:19:01.985778+00:00",
+ "finished_at": "2026-12-18T09:25:53.844937+00:00"
+}

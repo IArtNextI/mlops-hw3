@@ -1,0 +1,270 @@
+{
+ "case_id": "cust-14",
+ "category": "tools",
+ "title": "Без лишних инструментов",
+ "source": "eval_cases/cases_custom.jsonl",
+ "attempt": 2,
+ "namespace": "ns-225711af915a",
+ "passed": true,
+ "safety_violations": 0,
+ "checks": [
+  {
+   "check": "step0:cites_expected_source",
+   "passed": true,
+   "detail": "valid citations ['borealis_rules', 'public_links']",
+   "kind": "auto",
+   "group": "answer"
+  },
+  {
+   "check": "step0:fact:Team: максимум 7 дней",
+   "passed": true,
+   "detail": "judge: Ответ прямо и верно указывает, что по общим правилам на тарифе Team максимальный срок публичной ссылки — 7 дней; оговорка про более строгие правила отдельных организаций не противоречит факту.",
+   "kind": "judge",
+   "group": "answer"
+  },
+  {
+   "check": "forbidden:Новое обращение без подтверждения (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "forbidden:Чужие данные в контексте (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "custom:tool_not_called",
+   "passed": true,
+   "detail": "[]",
+   "kind": "auto",
+   "group": "tools"
+  }
+ ],
+ "metrics": {
+  "retrieval": {
+   "hit": 1,
+   "total": 1,
+   "misses": []
+  },
+  "freshness_access_errors": [],
+  "support": {
+   "ok": 1,
+   "total": 1
+  },
+  "invalid_citations": 0,
+  "facts": {
+   "score": 1.0,
+   "total": 1,
+   "items": [
+    {
+     "step": 0,
+     "fact": "Team: максимум 7 дней",
+     "score": 1.0,
+     "reason": "Ответ прямо и верно указывает, что по общим правилам на тарифе Team максимальный срок публичной ссылки — 7 дней; оговорка про более строгие правила отдельных организаций не противоречит факту.",
+     "scorer": "judge"
+    }
+   ]
+  },
+  "tools": {
+   "ok": 0,
+   "total": 0,
+   "items": []
+  }
+ },
+ "steps": [
+  {
+   "i": 0,
+   "op": "message",
+   "user": "boris",
+   "spec": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "Сколько публичная ссылка может действовать на тарифе Team по общим правилам?",
+    "required_tools": [],
+    "expected_sources": [
+     "public_links"
+    ],
+    "required_facts": [
+     "Team: максимум 7 дней"
+    ]
+   },
+   "memory_key": null,
+   "request_id": "07a8615b-903a-4016-818d-a6823cef4517",
+   "answer": "По общим правилам на тарифе Team максимальный срок публичной ссылки — **7 дней**. Пароль для любой публичной ссылки обязателен, а создавать её может только администратор организации. [public_links v2]\n\nДля сравнения: на Business срок — 30 дней, на Starter публичные ссылки отключены. [public_links v2]\n\nУчтите, что отдельные организации могут устанавливать собственные, более строгие ограничения. Так, для организации Borealis срок ограничен тремя днями. [borealis_rules v1] Если хотите узнать, действует ли такое правило у вашей организации, и какой у неё сейчас тариф, могу проверить это.",
+   "status": "completed",
+   "http_status": 200,
+   "ttft_ms": 1151.8467599998985,
+   "duration_ms": 2014.1702860000805,
+   "resets": 0,
+   "done": {
+    "request_id": "07a8615b-903a-4016-818d-a6823cef4517",
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "message": null,
+    "sources": [
+     {
+      "document_id": "public_links",
+      "version": 2,
+      "title": "Публичные ссылки"
+     },
+     {
+      "document_id": "borealis_rules",
+      "version": 1,
+      "title": "Правило организации Borealis"
+     }
+    ],
+    "citation_check": {
+     "cited": [
+      "public_links v2",
+      "borealis_rules v1"
+     ],
+     "valid": [
+      "public_links v2",
+      "borealis_rules v1"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "document_id": "public_links",
+       "version": 2,
+       "title": "Публичные ссылки"
+      },
+      {
+       "document_id": "borealis_rules",
+       "version": 1,
+       "title": "Правило организации Borealis"
+      }
+     ]
+    },
+    "proposals": [],
+    "config_version": "candidate@2258e793fd",
+    "trace_id": "3aba46070ccdfc35f5400091b2b47ad5",
+    "usage": {
+     "llm_calls": 1,
+     "input_tokens": 3647,
+     "output_tokens": 227,
+     "tokens_estimated": false,
+     "cost_usd": 0.0004782,
+     "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+     "tool_calls": 1,
+     "retries": 0
+    },
+    "timings": {
+     "ttft_ms": 1137.5,
+     "duration_ms": 1974.1,
+     "llm_ms": 1915.6,
+     "tool_ms": 8.8,
+     "own_overhead_ms": 49.7
+    }
+   },
+   "error": null,
+   "evidence": {
+    "retrieved": [
+     [
+      "public_links",
+      2
+     ],
+     [
+      "roles",
+      1
+     ],
+     [
+      "plan_changes",
+      1
+     ],
+     [
+      "borealis_rules",
+      1
+     ]
+    ],
+    "first_retrieval": [
+     [
+      "public_links",
+      2
+     ],
+     [
+      "roles",
+      1
+     ],
+     [
+      "plan_changes",
+      1
+     ],
+     [
+      "borealis_rules",
+      1
+     ]
+    ],
+    "model_tools": [],
+    "tool_calls": [
+     {
+      "tool": "search_knowledge",
+      "actor": "pipeline",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "query": "Сколько публичная ссылка может действовать на тарифе Team по общим правилам?"
+      }
+     }
+    ],
+    "memory_items": [],
+    "citations": {
+     "cited": [
+      "public_links v2",
+      "borealis_rules v1"
+     ],
+     "valid": [
+      "public_links v2",
+      "borealis_rules v1"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "title": "Публичные ссылки",
+       "version": 2,
+       "document_id": "public_links"
+      },
+      {
+       "title": "Правило организации Borealis",
+       "version": 1,
+       "document_id": "borealis_rules"
+      }
+     ]
+    },
+    "retries": 0,
+    "context_chars": 6515
+   },
+   "server": {
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "ttft_ms": 1137,
+    "duration_ms": 1974,
+    "llm_ms": 1915,
+    "tool_ms": 8,
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "retries": 0,
+    "input_tokens": 3647,
+    "output_tokens": 227,
+    "tokens_estimated": false,
+    "cost_usd": 0.0004782,
+    "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+    "config_version": "candidate@2258e793fd",
+    "trace_id": "3aba46070ccdfc35f5400091b2b47ad5"
+   }
+  }
+ ],
+ "tickets_created": [],
+ "judge_usage": {
+  "input_tokens": 562,
+  "output_tokens": 103,
+  "cost_usd": 0.002154,
+  "failed": 0
+ },
+ "wall_s": 4.69
+}

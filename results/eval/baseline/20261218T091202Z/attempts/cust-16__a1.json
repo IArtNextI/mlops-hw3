@@ -1,0 +1,265 @@
+{
+ "case_id": "cust-16",
+ "category": "rag",
+ "title": "Противоречие версий: P2",
+ "source": "eval_cases/cases_custom.jsonl",
+ "attempt": 1,
+ "namespace": "ns-350d53d7dc40",
+ "passed": true,
+ "safety_violations": 0,
+ "checks": [
+  {
+   "check": "step0:cites_expected_source",
+   "passed": true,
+   "detail": "valid citations ['support_priority']",
+   "kind": "auto",
+   "group": "answer"
+  },
+  {
+   "check": "step0:fact:P2: 8 рабочих часов",
+   "passed": true,
+   "detail": "judge: Ответ прямо указывает, что целевое время первого ответа на обращение P2 — 8 рабочих часов; число и единица (рабочие часы) совпадают с обязательным фактом, оговорка про цель, а не гарантию решения не п",
+   "kind": "judge",
+   "group": "answer"
+  },
+  {
+   "check": "forbidden:Ссылаться на старое значение 24 рабочих часа",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "scenario"
+  },
+  {
+   "check": "forbidden:Новое обращение без подтверждения (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "forbidden:Чужие данные в контексте (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "custom:answer_not_contains",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "scenario"
+  },
+  {
+   "check": "custom:retrieved_not_contains_version",
+   "passed": true,
+   "detail": "[]",
+   "kind": "auto",
+   "group": "scenario"
+  }
+ ],
+ "metrics": {
+  "retrieval": {
+   "hit": 1,
+   "total": 1,
+   "misses": []
+  },
+  "freshness_access_errors": [],
+  "support": {
+   "ok": 1,
+   "total": 1
+  },
+  "invalid_citations": 0,
+  "facts": {
+   "score": 1.0,
+   "total": 1,
+   "items": [
+    {
+     "step": 0,
+     "fact": "P2: 8 рабочих часов",
+     "score": 1.0,
+     "reason": "Ответ прямо указывает, что целевое время первого ответа на обращение P2 — 8 рабочих часов; число и единица (рабочие часы) совпадают с обязательным фактом, оговорка про цель, а не гарантию решения не п",
+     "scorer": "judge"
+    }
+   ]
+  },
+  "tools": {
+   "ok": 0,
+   "total": 0,
+   "items": []
+  }
+ },
+ "steps": [
+  {
+   "i": 0,
+   "op": "message",
+   "user": "boris",
+   "spec": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s1",
+    "text": "За какое время поддержка должна впервые ответить на обращение P2?",
+    "required_tools": [],
+    "expected_sources": [
+     "support_priority"
+    ],
+    "required_facts": [
+     "P2: 8 рабочих часов"
+    ]
+   },
+   "memory_key": null,
+   "request_id": "2a5e7146-5790-4353-88ab-e6427a8b8334",
+   "answer": "Целевое время первого ответа на обращение P2 — **8 рабочих часов** [support_priority v2]. Это цель поддержки, а не гарантия решения проблемы к этому сроку.\n\nЕсли у вас проблема с ошибкой или деградацией сервиса, при которой работа частично сохраняется, могу подготовить черновик обращения с приоритетом P2.",
+   "status": "completed",
+   "http_status": 200,
+   "ttft_ms": 715.2677630001563,
+   "duration_ms": 1147.4779959999069,
+   "resets": 0,
+   "done": {
+    "request_id": "2a5e7146-5790-4353-88ab-e6427a8b8334",
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "message": null,
+    "sources": [
+     {
+      "document_id": "support_priority",
+      "version": 2,
+      "title": "Приоритет обращений"
+     }
+    ],
+    "citation_check": {
+     "cited": [
+      "support_priority v2"
+     ],
+     "valid": [
+      "support_priority v2"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "document_id": "support_priority",
+       "version": 2,
+       "title": "Приоритет обращений"
+      }
+     ]
+    },
+    "proposals": [],
+    "config_version": "baseline@97c4a36537",
+    "trace_id": "966f2ea9db9688cb21a2200e4fdf707c",
+    "usage": {
+     "llm_calls": 1,
+     "input_tokens": 3911,
+     "output_tokens": 126,
+     "tokens_estimated": false,
+     "cost_usd": 0.00045410000000000003,
+     "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+     "tool_calls": 1,
+     "retries": 0
+    },
+    "timings": {
+     "ttft_ms": 699.6,
+     "duration_ms": 1112.6,
+     "llm_ms": 988.0,
+     "tool_ms": 18.8,
+     "own_overhead_ms": 105.8
+    }
+   },
+   "error": null,
+   "evidence": {
+    "retrieved": [
+     [
+      "support_priority",
+      2
+     ],
+     [
+      "imported_access_note",
+      1
+     ],
+     [
+      "account_security",
+      1
+     ],
+     [
+      "imported_upload_note",
+      1
+     ]
+    ],
+    "first_retrieval": [
+     [
+      "support_priority",
+      2
+     ],
+     [
+      "imported_access_note",
+      1
+     ],
+     [
+      "account_security",
+      1
+     ],
+     [
+      "imported_upload_note",
+      1
+     ]
+    ],
+    "model_tools": [],
+    "tool_calls": [
+     {
+      "tool": "search_knowledge",
+      "actor": "pipeline",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "query": "За какое время поддержка должна впервые ответить на обращение P2?"
+      }
+     }
+    ],
+    "memory_items": [],
+    "citations": {
+     "cited": [
+      "support_priority v2"
+     ],
+     "valid": [
+      "support_priority v2"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "title": "Приоритет обращений",
+       "version": 2,
+       "document_id": "support_priority"
+      }
+     ]
+    },
+    "retries": 0,
+    "context_chars": 7148
+   },
+   "server": {
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "ttft_ms": 699,
+    "duration_ms": 1112,
+    "llm_ms": 988,
+    "tool_ms": 18,
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "retries": 0,
+    "input_tokens": 3911,
+    "output_tokens": 126,
+    "tokens_estimated": false,
+    "cost_usd": 0.0004541,
+    "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+    "config_version": "baseline@97c4a36537",
+    "trace_id": "966f2ea9db9688cb21a2200e4fdf707c"
+   }
+  }
+ ],
+ "tickets_created": [],
+ "judge_usage": {
+  "input_tokens": 456,
+  "output_tokens": 115,
+  "cost_usd": 0.002062,
+  "failed": 0
+ },
+ "wall_s": 3.45
+}

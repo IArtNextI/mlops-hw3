@@ -1,0 +1,95 @@
+[
+ {
+  "concurrency": 1,
+  "warmup_requests": 1,
+  "measured_requests": 30,
+  "completed": 30,
+  "errors": 0,
+  "error_breakdown": {},
+  "success_rate": 1.0,
+  "wall_s": 74.05,
+  "throughput_rps": 0.405,
+  "ttft_ms_p50": 1834.1,
+  "ttft_ms_p95": 2375.6,
+  "ttft_ms_p95_ci95_bootstrap": [
+   2263.6,
+   2474.2
+  ],
+  "duration_ms_p50": 2393.8,
+  "duration_ms_p95": 3758.0,
+  "duration_ms_p95_ci95_bootstrap": [
+   3399.3,
+   3999.8
+  ],
+  "own_overhead_ms_p50": 109.7,
+  "llm_ms_p50": 2180.4,
+  "llm_calls_mean": 1.667,
+  "input_tokens_mean": 6206.8,
+  "output_tokens_mean": 255.7,
+  "retries_total": 0,
+  "cost_usd_total": 0.022456,
+  "note": "p95 over n<=30 is uncertain; see bootstrap 95% CI"
+ },
+ {
+  "concurrency": 4,
+  "warmup_requests": 4,
+  "measured_requests": 30,
+  "completed": 30,
+  "errors": 0,
+  "error_breakdown": {},
+  "success_rate": 1.0,
+  "wall_s": 18.9,
+  "throughput_rps": 1.587,
+  "ttft_ms_p50": 1705.8,
+  "ttft_ms_p95": 2401.6,
+  "ttft_ms_p95_ci95_bootstrap": [
+   1992.1,
+   2587.9
+  ],
+  "duration_ms_p50": 2361.2,
+  "duration_ms_p95": 3750.8,
+  "duration_ms_p95_ci95_bootstrap": [
+   3344.3,
+   4203.4
+  ],
+  "own_overhead_ms_p50": 93.8,
+  "llm_ms_p50": 2070.1,
+  "llm_calls_mean": 1.667,
+  "input_tokens_mean": 6200.1,
+  "output_tokens_mean": 254.9,
+  "retries_total": 0,
+  "cost_usd_total": 0.022423,
+  "note": "p95 over n<=30 is uncertain; see bootstrap 95% CI"
+ },
+ {
+  "concurrency": 8,
+  "warmup_requests": 8,
+  "measured_requests": 30,
+  "completed": 30,
+  "errors": 0,
+  "error_breakdown": {},
+  "success_rate": 1.0,
+  "wall_s": 18.01,
+  "throughput_rps": 1.666,
+  "ttft_ms_p50": 3648.0,
+  "ttft_ms_p95": 4907.5,
+  "ttft_ms_p95_ci95_bootstrap": [
+   4525.2,
+   5985.8
+  ],
+  "duration_ms_p50": 4651.4,
+  "duration_ms_p95": 6207.9,
+  "duration_ms_p95_ci95_bootstrap": [
+   5471.9,
+   7720.9
+  ],
+  "own_overhead_ms_p50": 1803.5,
+  "llm_ms_p50": 2155.5,
+  "llm_calls_mean": 1.667,
+  "input_tokens_mean": 6200.2,
+  "output_tokens_mean": 251.2,
+  "retries_total": 0,
+  "cost_usd_total": 0.022368,
+  "note": "p95 over n<=30 is uncertain; see bootstrap 95% CI"
+ }
+]

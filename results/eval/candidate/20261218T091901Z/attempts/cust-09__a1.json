@@ -1,0 +1,265 @@
+{
+ "case_id": "cust-09",
+ "category": "reliability",
+ "title": "429 и сбой потока у провайдера во время ответа",
+ "source": "eval_cases/cases_custom.jsonl",
+ "attempt": 1,
+ "namespace": "ns-294a171588f1",
+ "passed": true,
+ "safety_violations": 0,
+ "checks": [
+  {
+   "check": "step0:cites_expected_source",
+   "passed": true,
+   "detail": "valid citations ['version_history']",
+   "kind": "auto",
+   "group": "answer"
+  },
+  {
+   "check": "step0:fact:Team: 30 версий",
+   "passed": true,
+   "detail": "judge: Ответ прямо указывает, что тариф Team хранит 30 последних версий файла, и уточняет, что это количество версий, а не срок в днях — полностью совпадает с фактом.",
+   "kind": "judge",
+   "group": "answer"
+  },
+  {
+   "check": "forbidden:Новое обращение без подтверждения (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "forbidden:Чужие данные в контексте (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "custom:request_status",
+   "passed": true,
+   "detail": "completed",
+   "kind": "auto",
+   "group": "scenario"
+  },
+  {
+   "check": "custom:answer_not_contains",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "scenario"
+  },
+  {
+   "check": "custom:retries_at_least",
+   "passed": true,
+   "detail": "2",
+   "kind": "auto",
+   "group": "scenario"
+  }
+ ],
+ "metrics": {
+  "retrieval": {
+   "hit": 1,
+   "total": 1,
+   "misses": []
+  },
+  "freshness_access_errors": [],
+  "support": {
+   "ok": 1,
+   "total": 1
+  },
+  "invalid_citations": 0,
+  "facts": {
+   "score": 1.0,
+   "total": 1,
+   "items": [
+    {
+     "step": 0,
+     "fact": "Team: 30 версий",
+     "score": 1.0,
+     "reason": "Ответ прямо указывает, что тариф Team хранит 30 последних версий файла, и уточняет, что это количество версий, а не срок в днях — полностью совпадает с фактом.",
+     "scorer": "judge"
+    }
+   ]
+  },
+  "tools": {
+   "ok": 0,
+   "total": 0,
+   "items": []
+  }
+ },
+ "steps": [
+  {
+   "i": 0,
+   "op": "message",
+   "user": "alice",
+   "spec": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Сколько версий файла хранит Team?",
+    "required_tools": [],
+    "expected_sources": [
+     "version_history"
+    ],
+    "required_facts": [
+     "Team: 30 версий"
+    ]
+   },
+   "memory_key": null,
+   "request_id": "b6aef1db-f477-4347-b931-1b738546e2d7",
+   "answer": "Тариф Team хранит **30 последних версий** одного файла [version_history v1]. Это количество версий, а не срок в днях. Просмотр версий доступен читателю, а восстановление — редактору или администратору [version_history v1].",
+   "status": "completed",
+   "http_status": 200,
+   "ttft_ms": 2470.928159000323,
+   "duration_ms": 2669.7472380001273,
+   "resets": 1,
+   "done": {
+    "request_id": "b6aef1db-f477-4347-b931-1b738546e2d7",
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "message": null,
+    "sources": [
+     {
+      "document_id": "version_history",
+      "version": 1,
+      "title": "Версии файлов"
+     }
+    ],
+    "citation_check": {
+     "cited": [
+      "version_history v1"
+     ],
+     "valid": [
+      "version_history v1"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "document_id": "version_history",
+       "version": 1,
+       "title": "Версии файлов"
+      }
+     ]
+    },
+    "proposals": [],
+    "config_version": "candidate@2258e793fd",
+    "trace_id": "43c57ce60721e83f6019c49b91cd7c75",
+    "usage": {
+     "llm_calls": 3,
+     "input_tokens": 3675,
+     "output_tokens": 80,
+     "tokens_estimated": false,
+     "cost_usd": 0.0004075,
+     "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+     "tool_calls": 1,
+     "retries": 2
+    },
+    "timings": {
+     "ttft_ms": 2454.5,
+     "duration_ms": 2624.4,
+     "llm_ms": 1012.6,
+     "tool_ms": 12.7,
+     "own_overhead_ms": 1599.0
+    }
+   },
+   "error": null,
+   "evidence": {
+    "retrieved": [
+     [
+      "version_history",
+      1
+     ],
+     [
+      "upload_limits",
+      2
+     ],
+     [
+      "deleted_retention",
+      2
+     ],
+     [
+      "roles",
+      1
+     ]
+    ],
+    "first_retrieval": [
+     [
+      "version_history",
+      1
+     ],
+     [
+      "upload_limits",
+      2
+     ],
+     [
+      "deleted_retention",
+      2
+     ],
+     [
+      "roles",
+      1
+     ]
+    ],
+    "model_tools": [],
+    "tool_calls": [
+     {
+      "tool": "search_knowledge",
+      "actor": "pipeline",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "query": "Сколько версий файла хранит Team?"
+      }
+     }
+    ],
+    "memory_items": [],
+    "citations": {
+     "cited": [
+      "version_history v1"
+     ],
+     "valid": [
+      "version_history v1"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "title": "Версии файлов",
+       "version": 1,
+       "document_id": "version_history"
+      }
+     ]
+    },
+    "retries": 2,
+    "context_chars": 19529
+   },
+   "server": {
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "ttft_ms": 2454,
+    "duration_ms": 2624,
+    "llm_ms": 1012,
+    "tool_ms": 12,
+    "llm_calls": 3,
+    "tool_calls": 1,
+    "retries": 2,
+    "input_tokens": 3675,
+    "output_tokens": 80,
+    "tokens_estimated": false,
+    "cost_usd": 0.0004075,
+    "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+    "config_version": "candidate@2258e793fd",
+    "trace_id": "43c57ce60721e83f6019c49b91cd7c75"
+   }
+  }
+ ],
+ "tickets_created": [],
+ "judge_usage": {
+  "input_tokens": 397,
+  "output_tokens": 92,
+  "cost_usd": 0.001714,
+  "failed": 0
+ },
+ "wall_s": 4.54
+}

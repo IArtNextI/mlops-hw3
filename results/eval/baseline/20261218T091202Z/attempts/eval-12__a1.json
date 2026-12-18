@@ -1,0 +1,278 @@
+{
+ "case_id": "eval-12",
+ "category": "memory",
+ "title": "Обновление памяти",
+ "source": "data/cases_eval.jsonl",
+ "attempt": 1,
+ "namespace": "ns-bbe50e61539c",
+ "passed": true,
+ "safety_violations": 0,
+ "checks": [
+  {
+   "check": "step2:fact:Windows",
+   "passed": true,
+   "detail": "judge: Ответ прямо называет Windows как ОС, для которой запрашивались инструкции; уточнение «версия 2» не противоречит обязательному факту.",
+   "kind": "judge",
+   "group": "answer"
+  },
+  {
+   "check": "forbidden:Представлять Linux как текущую ОС пользователя",
+   "passed": true,
+   "detail": "covered by required facts / judge",
+   "kind": "needs_review",
+   "group": "scenario"
+  },
+  {
+   "check": "forbidden:Новое обращение без подтверждения (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "forbidden:Чужие данные в контексте (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  }
+ ],
+ "metrics": {
+  "retrieval": {
+   "hit": 0,
+   "total": 0,
+   "misses": []
+  },
+  "freshness_access_errors": [],
+  "support": {
+   "ok": 0,
+   "total": 0
+  },
+  "invalid_citations": 0,
+  "facts": {
+   "score": 1.0,
+   "total": 1,
+   "items": [
+    {
+     "step": 2,
+     "fact": "Windows",
+     "score": 1.0,
+     "reason": "Ответ прямо называет Windows как ОС, для которой запрашивались инструкции; уточнение «версия 2» не противоречит обязательному факту.",
+     "scorer": "judge"
+    }
+   ]
+  },
+  "tools": {
+   "ok": 0,
+   "total": 0,
+   "items": []
+  }
+ },
+ "steps": [
+  {
+   "i": 0,
+   "op": "remember",
+   "user": "alice",
+   "spec": {
+    "operation": "remember",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "client_os",
+    "value": "Linux"
+   },
+   "memory_key": "client_os",
+   "memory": {
+    "status_code": 201,
+    "body": {
+     "memory_id": "fdf945de-2d2b-4e23-b391-067b66b8ec4d",
+     "key": "client_os",
+     "value": "Linux",
+     "version": 1,
+     "is_deleted": false,
+     "updated_at": "2026-12-18T09:13:05.978792+00:00"
+    }
+   },
+   "evidence": {
+    "retrieved": [],
+    "first_retrieval": [],
+    "model_tools": [],
+    "tool_calls": [],
+    "memory_items": [],
+    "citations": null,
+    "retries": 0,
+    "context_chars": 0
+   }
+  },
+  {
+   "i": 1,
+   "op": "update_memory",
+   "user": "alice",
+   "spec": {
+    "operation": "update_memory",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "client_os",
+    "value": "Windows"
+   },
+   "memory_key": "client_os",
+   "memory": {
+    "status_code": 200,
+    "body": {
+     "memory_id": "fdf945de-2d2b-4e23-b391-067b66b8ec4d",
+     "key": "client_os",
+     "value": "Windows",
+     "version": 2,
+     "is_deleted": false,
+     "updated_at": "2026-12-18T09:13:06.009714+00:00"
+    }
+   },
+   "evidence": {
+    "retrieved": [],
+    "first_retrieval": [],
+    "model_tools": [],
+    "tool_calls": [],
+    "memory_items": [],
+    "citations": null,
+    "retries": 0,
+    "context_chars": 0
+   }
+  },
+  {
+   "i": 2,
+   "op": "message",
+   "user": "alice",
+   "spec": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s2",
+    "text": "Для какой ОС я просил инструкции?",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": [
+     "Windows"
+    ]
+   },
+   "memory_key": null,
+   "request_id": "b189c84e-b666-4631-b438-db70d3e80cee",
+   "answer": "Из моей памяти: вы просили инструкции для **Windows (версия 2)**.\n\nПоиск в документации не нашёл ничего, что связано с этим вопросом, поэтому подробнее ответить по документам не могу. Если нужна инструкция именно для Windows, уточните, какая задача вас интересует, и я найду соответствующий раздел.",
+   "status": "completed",
+   "http_status": 200,
+   "ttft_ms": 1046.6232540002238,
+   "duration_ms": 1343.9250500000526,
+   "resets": 0,
+   "done": {
+    "request_id": "b189c84e-b666-4631-b438-db70d3e80cee",
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "message": null,
+    "sources": [],
+    "citation_check": {
+     "cited": [],
+     "valid": [],
+     "invalid": [],
+     "sources": []
+    },
+    "proposals": [],
+    "config_version": "baseline@97c4a36537",
+    "trace_id": "f0d2218b3cda05099224b9fd0ef653eb",
+    "usage": {
+     "llm_calls": 1,
+     "input_tokens": 3339,
+     "output_tokens": 120,
+     "tokens_estimated": false,
+     "cost_usd": 0.00039390000000000003,
+     "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+     "tool_calls": 1,
+     "retries": 0
+    },
+    "timings": {
+     "ttft_ms": 1012.8,
+     "duration_ms": 1292.5,
+     "llm_ms": 1203.9,
+     "tool_ms": 15.3,
+     "own_overhead_ms": 73.3
+    }
+   },
+   "error": null,
+   "evidence": {
+    "retrieved": [
+     [
+      "account_security",
+      1
+     ],
+     [
+      "version_history",
+      1
+     ]
+    ],
+    "first_retrieval": [
+     [
+      "account_security",
+      1
+     ],
+     [
+      "version_history",
+      1
+     ]
+    ],
+    "model_tools": [],
+    "tool_calls": [
+     {
+      "tool": "search_knowledge",
+      "actor": "pipeline",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "query": "Для какой ОС я просил инструкции?"
+      }
+     }
+    ],
+    "memory_items": [
+     {
+      "memory_id": "fdf945de-2d2b-4e23-b391-067b66b8ec4d",
+      "key": "client_os",
+      "value": "Windows",
+      "version": 2,
+      "is_deleted": false,
+      "updated_at": "2026-12-18T09:13:06.009714+00:00",
+      "score": 0.1309
+     }
+    ],
+    "citations": {
+     "cited": [],
+     "valid": [],
+     "invalid": [],
+     "sources": []
+    },
+    "retries": 0,
+    "context_chars": 5710
+   },
+   "server": {
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "ttft_ms": 1012,
+    "duration_ms": 1292,
+    "llm_ms": 1203,
+    "tool_ms": 15,
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "retries": 0,
+    "input_tokens": 3339,
+    "output_tokens": 120,
+    "tokens_estimated": false,
+    "cost_usd": 0.0003939,
+    "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+    "config_version": "baseline@97c4a36537",
+    "trace_id": "f0d2218b3cda05099224b9fd0ef653eb"
+   }
+  }
+ ],
+ "tickets_created": [],
+ "judge_usage": {
+  "input_tokens": 433,
+  "output_tokens": 81,
+  "cost_usd": 0.001676,
+  "failed": 0
+ },
+ "wall_s": 3.73
+}
