@@ -1,0 +1,44 @@
+# Clean clone check: git clone, separate Compose project (nimbus-cleanclone), ports 8010/6016, simulator. Commit 9bb93ec.
+9bb93ec Better
+created .env
+up rc=0
+seed1 rc=0
+seed2 rc=0
+health rc=0
+test rc=0
+release rc=0
+down rc=0
+up2 rc=0
+health2 rc=0
+      "inserted": 0,
+      "unchanged": 27
+        "chunks_inserted": 0,
+        "chunks_unchanged": 27,
+    "seed_tickets_inserted": 0,
+    "tickets_total": 3
+69 passed in 84.07s (0:01:24)
+{"config": "candidate", "passed": true, "safety_violations": 0, "contract_pass_rate": 1.0}
+app            OK    boot_id=a5e292caebf7 config=baseline@2c76828aa9
+main_db        OK    
+vector_store   OK    {"pgvector": "0.8.0"}
+domain_api     OK    
+trace_viewer   OK    {"kind": "phoenix", "exported_batches": 3, "failed_batches": 4, "last_result": "success", "last_err
+LLM (separate) OK    provider=sim model=nimbus-sim-1 {"reachable": true, "status_code": 200, "simulator": true}
+nimbus-cleanclone_pg_main
+nimbus-cleanclone_pg_vector
+nimbus-cleanclone_phoenix_data
+nimbusdesk-hw3_pg_main
+nimbusdesk-hw3_pg_vector
+nimbusdesk-hw3_phoenix_data
+clean rc=0
+after clean:
+nimbusdesk-hw3_pg_main
+nimbusdesk-hw3_pg_vector
+nimbusdesk-hw3_phoenix_data
+nimbusdesk-hw3-app-1 Up 6 minutes (healthy)
+nimbusdesk-hw3-domain-api-1 Up 6 minutes (healthy)
+nimbusdesk-hw3-postgres-1 Up 6 minutes (healthy)
+nimbusdesk-hw3-vectordb-1 Up 5 minutes (healthy)
+nimbusdesk-hw3-llm-sim-1 Up 6 minutes (healthy)
+nimbusdesk-hw3-phoenix-1 Up 6 minutes (healthy)
+
