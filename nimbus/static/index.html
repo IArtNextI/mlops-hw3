@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>NimbusDesk support agent</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#1d2433}
+input,textarea,button{font:inherit}#log{border:1px solid #d5d9e2;border-radius:8px;padding:12px;min-height:280px;white-space:pre-wrap}
+.u{color:#2457c5;margin-top:10px}.s{color:#8a93a6;font-size:13px}.p{background:#fff7e0;padding:6px;border-radius:6px}
+form{display:flex;gap:8px;margin-top:10px}#msg{flex:1;padding:8px}button{padding:8px 14px}
+</style></head><body>
+<h2>NimbusDesk — агент поддержки</h2>
+<p>Токен: <input id="tok" size="40" placeholder="Bearer-токен из .env"> <button id="start">Новый диалог</button></p>
+<div id="log"></div>
+<form id="f"><input id="msg" placeholder="Сообщение…" autocomplete="off"><button>Отправить</button>
+<button type="button" id="confirm" disabled>Подтвердить обращение</button></form>
+<script>
+let dialog=null, proposal=null; const log=document.getElementById('log');
+const H=()=>({'Authorization':'Bearer '+document.getElementById('tok').value,'Content-Type':'application/json'});
+function add(cls,t){const d=document.createElement('div');d.className=cls;d.textContent=t;log.appendChild(d);return d;}
+document.getElementById('start').onclick=async()=>{const r=await fetch('/v1/dialogs',{method:'POST',headers:H(),body:'{}'});
+ const j=await r.json(); dialog=j.dialog_id; add('s','диалог '+dialog);};
+document.getElementById('confirm').onclick=async()=>{if(!proposal)return;
+ const r=await fetch(`/v1/proposals/${proposal.proposal_id}/confirm`,{method:'POST',headers:H(),
+  body:JSON.stringify({content_sha256:proposal.content_sha256,idempotency_key:crypto.randomUUID()})});
+ add('s','подтверждение: '+JSON.stringify(await r.json()));};
+document.getElementById('f').onsubmit=async(e)=>{e.preventDefault();if(!dialog)await document.getElementById('start').onclick();
+ const text=document.getElementById('msg').value; document.getElementById('msg').value=''; add('u','> '+text);
+ const out=add('a',''); const r=await fetch(`/v1/dialogs/${dialog}/messages`,{method:'POST',headers:H(),body:JSON.stringify({text})});
+ if(!r.ok){out.textContent=await r.text();return;}
+ const rd=r.body.getReader(), dec=new TextDecoder(); let buf='';
+ while(true){const {value,done}=await rd.read(); if(done)break; buf+=dec.decode(value,{stream:true});
+  let i; while((i=buf.indexOf('\n\n'))>=0){const block=buf.slice(0,i); buf=buf.slice(i+2);
+   const ev=(block.match(/^event: (.*)$/m)||[])[1], data=(block.match(/^data: (.*)$/m)||[])[1]; if(!ev)continue; const d=JSON.parse(data);
+   if(ev==='delta')out.textContent+=d.text; else if(ev==='answer_reset')out.textContent='';
+   else if(ev==='proposal'){proposal=d;document.getElementById('confirm').disabled=false;add('p','Черновик обращения: '+JSON.stringify(d.content));}
+   else if(ev==='done'){add('s',`[${d.status}; источники: ${(d.sources||[]).map(s=>s.document_id+' v'+s.version).join(', ')||'—'}]`);}
+   else if(ev==='status')add('s','['+d.stage+(d.tool?' '+d.tool:'')+']');}}};
+</script></body></html>

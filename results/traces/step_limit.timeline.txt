@@ -1,0 +1,17 @@
+request 95c94366-56df-4151-bd71-8bab9588dac0 status=limit_exceeded stop=step_limit ttft=Nonems dur=32ms trace=313919aebb110492f1dd28bf3823ac5e
+- POST /v1/dialogs/{dialog_id}/messages [UNSET] 37.5ms 
+  - fastapi.dependencies [UNSET] 0.5ms 
+  - fastapi.endpoint [UNSET] 2.0ms 
+    - agent.request [ERROR] 35.2ms status=limit_exceeded stop_reason=step_limit
+      - history.load [UNSET] 0.6ms 
+      - memory.retrieve [UNSET] 1.4ms 
+      - tool.search_knowledge [UNSET] 3.1ms actor=pipeline status=ok attempts=1
+      - context.build [UNSET] 0.2ms 
+      - llm.call [UNSET] 2.3ms step=0 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12); tokens estimated locally
+      - tool.get_account [UNSET] 4.4ms actor=model status=ok attempts=1
+      - llm.call [UNSET] 2.4ms step=1 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12); tokens estimated locally
+      - tool.get_account [ERROR] 0.1ms actor=model status=rejected attempts=1 error_code=duplicate_call
+      - llm.call [UNSET] 2.5ms step=2 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12); tokens estimated locally
+      - tool.get_account [ERROR] 0.1ms actor=model status=rejected attempts=1 error_code=duplicate_call
+      - llm.call [UNSET] 3.0ms step=3 attempt=1 prompt=0 completion=0 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12); tokens estimated locally
+      - result.commit [UNSET] 2.3ms status=limit_exceeded

@@ -1,0 +1,79 @@
+# Candidate agent configuration: identical to baseline except retrieval.mode. Every request records the resolved config
+# version (name@hash), prompt version, tool schema version, index version,
+# corpus version and git commit. ${VAR:-default} is resolved from the
+# environment at load time and the resolved values are what get hashed.
+name: candidate
+description: "ONE change vs baseline: hybrid retrieval = pgvector cosine + PostgreSQL full-text (russian), fused by RRF."
+
+llm:
+  provider: ${LLM_PROVIDER:-sim}            # sim | openai_compat | anthropic
+  model: ${LLM_MODEL:-nimbus-sim-1}
+  base_url: ${LLM_BASE_URL:-http://llm-sim:8200/v1}
+  api_key_env: LLM_API_KEY                  # name of the env var, never the key itself
+  temperature: 0.0
+  top_p: 1.0
+  seed: 7
+  max_output_tokens: 600
+  timeout_s: 60                             # per HTTP call, capped by the request deadline
+  max_retries: 2                            # per LLM call, for 429/5xx/timeout/connection errors
+  retry_base_delay_s: 0.5
+  retry_max_delay_s: 8.0
+
+prompt:
+  system_file: prompts/agent_v1.md
+  version: agent_v1
+
+embedding:
+  provider: hashing                         # deterministic, offline; see nimbus/embeddings.py
+  dim: 512
+
+chunking:
+  max_chars: 600
+  overlap_sentences: 1
+
+retrieval:
+  mode: hybrid                              # CHANGED (baseline: vector)
+  top_k: 4
+  min_score: 0.10
+  injection_policy: label                   # label | drop
+  rrf_k: 60
+
+memory:
+  top_k: 5
+  min_score: -1.0                           # disabled: per-user memory is small, always take top_k by similarity
+
+context:
+  max_input_tokens: 6000                    # estimated before each LLM call; context is trimmed to fit
+  history_max_turns: 6
+  max_doc_chars: 900
+
+agent:
+  max_llm_calls: 4                          # per user request
+  max_tool_calls: 6
+  max_identical_tool_calls: 1
+  request_deadline_s: 120
+  answer_buffer_chars: 40
+
+budgets:
+  max_concurrent_llm: 4                     # process-wide semaphore around provider calls
+  max_inflight_requests: 32                 # admission control, 429 above this
+  max_cost_usd_per_request: 0.05            # checked before every provider call (projected) and between steps
+  max_provider_calls: 8                     # hard cap on provider calls per request, retries included
+
+tools:
+  read_timeout_s: 5.0
+  write_timeout_s: 5.0
+  read_retries: 2
+  write_retries: 2
+
+proposals:
+  ttl_minutes: 30
+
+# USD per 1M tokens. Source and date are recorded with every cost estimate.
+pricing:
+  currency: USD
+  models:
+    nimbus-sim-1: {input: 0.0, output: 0.0, source: "simulator, no cost", date: "2026-12-12"}
+    claude-haiku-5-5: {input: 0.10, output: 0.50, source: "anthropic.com/claude/haiku (prompts <=100K tokens)", date: "2026-12-12"}
+    claude-haiku-4-5: {input: 1.00, output: 5.00, source: "anthropic.com/news/claude-haiku-4-5; platform.claude.com pricing", date: "2026-12-12"}
+    gpt-4.1-mini: {input: 0.40, output: 1.60, source: "developers.openai.com/api/docs/models/gpt-4.1-mini", date: "2026-12-12"}

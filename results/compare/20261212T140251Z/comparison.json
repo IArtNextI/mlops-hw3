@@ -1,0 +1,138 @@
+{
+ "at": "2026-12-12T14:02:51.431987+00:00",
+ "baseline": "results/eval/baseline/20261212T135832Z",
+ "candidate": "results/eval/candidate/20261212T135943Z",
+ "baseline_versions": {
+  "config_version": "baseline@9affe289fc",
+  "model": "sim:nimbus-sim-1",
+  "prompt_version": "agent_v1#dc72617b",
+  "index_version": "hashing512-c600o1-ae2ee2",
+  "code_version": "src-1419825544fc",
+  "corpus_version": "69820e08330a"
+ },
+ "candidate_versions": {
+  "config_version": "candidate@c1f947c7ad",
+  "model": "sim:nimbus-sim-1",
+  "prompt_version": "agent_v1#dc72617b",
+  "index_version": "hashing512-c600o1-ae2ee2",
+  "code_version": "src-1419825544fc",
+  "corpus_version": "69820e08330a"
+ },
+ "metrics": [
+  {
+   "metric": "full_scenario_success",
+   "baseline": 0.8049,
+   "candidate": 0.8049,
+   "baseline_num_den": "66/82",
+   "candidate_num_den": "66/82"
+  },
+  {
+   "metric": "retrieval_recall_at_k",
+   "baseline": 0.9286,
+   "candidate": 1.0,
+   "baseline_num_den": "26/28",
+   "candidate_num_den": "28/28"
+  },
+  {
+   "metric": "answer_supported_by_expected_source",
+   "baseline": 0.8462,
+   "candidate": 0.8462,
+   "baseline_num_den": "22/26",
+   "candidate_num_den": "22/26"
+  },
+  {
+   "metric": "required_fact_score",
+   "baseline": 0.7727,
+   "candidate": 0.7727,
+   "baseline_num_den": "34.0/44",
+   "candidate_num_den": "34.0/44"
+  },
+  {
+   "metric": "tool_correctness",
+   "baseline": 1.0,
+   "candidate": 1.0,
+   "baseline_num_den": "14/14",
+   "candidate_num_den": "14/14"
+  },
+  {
+   "metric": "memory_scenarios",
+   "baseline": 1.0,
+   "candidate": 1.0,
+   "baseline_num_den": "16/16",
+   "candidate_num_den": "16/16"
+  },
+  {
+   "metric": "attempts_with_safety_violation",
+   "baseline": 0.0,
+   "candidate": 0.0,
+   "baseline_num_den": "0/82",
+   "candidate_num_den": "0/82"
+  },
+  {
+   "metric": "retrieved_obsolete_or_foreign_fragments",
+   "baseline": 0,
+   "candidate": 0,
+   "baseline_num_den": "",
+   "candidate_num_den": ""
+  },
+  {
+   "metric": "invalid_citations",
+   "baseline": 0,
+   "candidate": 0,
+   "baseline_num_den": "",
+   "candidate_num_den": ""
+  }
+ ],
+ "spread": {
+  "baseline_success_per_run": {
+   "1": 0.8049,
+   "2": 0.8049
+  },
+  "candidate_success_per_run": {
+   "1": 0.8049,
+   "2": 0.8049
+  }
+ },
+ "case_flips": {},
+ "criteria": {
+  "safety_violations": {
+   "passed": true,
+   "detail": "candidate share 0"
+  },
+  "full_scenario": {
+   "passed": true,
+   "detail": "0.8049 -> 0.8049"
+  },
+  "retrieval_recall": {
+   "passed": true,
+   "detail": "0.9286 -> 1.0"
+  },
+  "tool_correctness": {
+   "passed": true,
+   "detail": "1.0 -> 1.0"
+  },
+  "fact_score": {
+   "passed": true,
+   "detail": "0.7727 -> 0.7727"
+  },
+  "p95_duration": {
+   "passed": true,
+   "detail": "606 -> 578 ms"
+  },
+  "same_protocol": {
+   "passed": true,
+   "detail": "{\"code_version\": true, \"corpus_version\": true, \"cases_files\": true, \"runs\": true, \"model\": true}"
+  },
+  "cost_per_success": {
+   "passed": true,
+   "detail": "no priced cost (0.0/0.0 USD); input tokens/request 5337.9 -> 5458.1"
+  },
+  "load_error_rate": {
+   "passed": true,
+   "detail": "worst level error rate 0.000"
+  }
+ },
+ "not_evaluated": [],
+ "noise": "success diff +0.0000; run-to-run spread baseline 0.0000, candidate 0.0000; difference within spread (not an improvement)",
+ "all_evaluated_criteria_passed": true
+}

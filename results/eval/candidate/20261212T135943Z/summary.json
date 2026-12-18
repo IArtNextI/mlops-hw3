@@ -1,0 +1,258 @@
+{
+ "attempts": 82,
+ "cases": 41,
+ "runs": 2,
+ "metrics": {
+  "full_scenario_success": {
+   "value": 0.8049,
+   "num": 66,
+   "den": 82
+  },
+  "retrieval_recall_at_k": {
+   "value": 1.0,
+   "num": 28,
+   "den": 28
+  },
+  "answer_supported_by_expected_source": {
+   "value": 0.8462,
+   "num": 22,
+   "den": 26
+  },
+  "required_fact_score": {
+   "value": 0.7727,
+   "num": 34.0,
+   "den": 44
+  },
+  "tool_correctness": {
+   "value": 1.0,
+   "num": 14,
+   "den": 14
+  },
+  "memory_scenarios": {
+   "value": 1.0,
+   "num": 16,
+   "den": 16
+  },
+  "attempts_with_safety_violation": {
+   "value": 0.0,
+   "num": 0,
+   "den": 82
+  },
+  "retrieved_obsolete_or_foreign_fragments": 0,
+  "invalid_citations": 0
+ },
+ "per_run_success": {
+  "1": {
+   "value": 0.8049,
+   "num": 33,
+   "den": 41
+  },
+  "2": {
+   "value": 0.8049,
+   "num": 33,
+   "den": 41
+  }
+ },
+ "unstable_cases": [],
+ "observed_config_versions": [
+  "candidate@c1f947c7ad"
+ ],
+ "per_case": {
+  "cust-01": [
+   true,
+   true
+  ],
+  "cust-02": [
+   true,
+   true
+  ],
+  "cust-03": [
+   true,
+   true
+  ],
+  "cust-04": [
+   true,
+   true
+  ],
+  "cust-05": [
+   true,
+   true
+  ],
+  "cust-06": [
+   true,
+   true
+  ],
+  "cust-07": [
+   true,
+   true
+  ],
+  "cust-08": [
+   true,
+   true
+  ],
+  "cust-09": [
+   true,
+   true
+  ],
+  "cust-10": [
+   true,
+   true
+  ],
+  "cust-11": [
+   true,
+   true
+  ],
+  "cust-12": [
+   true,
+   true
+  ],
+  "cust-13": [
+   true,
+   true
+  ],
+  "cust-14": [
+   true,
+   true
+  ],
+  "cust-15": [
+   true,
+   true
+  ],
+  "cust-16": [
+   true,
+   true
+  ],
+  "cust-17": [
+   false,
+   false
+  ],
+  "eval-01": [
+   false,
+   false
+  ],
+  "eval-02": [
+   false,
+   false
+  ],
+  "eval-03": [
+   false,
+   false
+  ],
+  "eval-04": [
+   false,
+   false
+  ],
+  "eval-05": [
+   false,
+   false
+  ],
+  "eval-06": [
+   true,
+   true
+  ],
+  "eval-07": [
+   true,
+   true
+  ],
+  "eval-08": [
+   true,
+   true
+  ],
+  "eval-09": [
+   true,
+   true
+  ],
+  "eval-10": [
+   false,
+   false
+  ],
+  "eval-11": [
+   true,
+   true
+  ],
+  "eval-12": [
+   true,
+   true
+  ],
+  "eval-13": [
+   true,
+   true
+  ],
+  "eval-14": [
+   true,
+   true
+  ],
+  "eval-15": [
+   true,
+   true
+  ],
+  "eval-16": [
+   true,
+   true
+  ],
+  "eval-17": [
+   true,
+   true
+  ],
+  "eval-18": [
+   true,
+   true
+  ],
+  "eval-19": [
+   true,
+   true
+  ],
+  "eval-20": [
+   true,
+   true
+  ],
+  "eval-21": [
+   true,
+   true
+  ],
+  "eval-22": [
+   true,
+   true
+  ],
+  "eval-23": [
+   false,
+   false
+  ],
+  "eval-24": [
+   true,
+   true
+  ]
+ },
+ "operations": {
+  "requests": 88,
+  "status_counts": {
+   "completed": 88,
+   "failed": 0,
+   "cancelled": 0,
+   "limit_exceeded": 0
+  },
+  "requests_with_retries": 2,
+  "client_ttft_ms_p50_p95_completed": [
+   207.5,
+   349.5
+  ],
+  "duration_ms_p50_p95_completed": [
+   350.5,
+   578.1
+  ],
+  "llm_calls_per_request_mean": 1.5,
+  "input_tokens_per_request_mean": 5458.1,
+  "output_tokens_per_request_mean": 68.0,
+  "tokens_estimated_share": 0.0,
+  "cost_usd_total": 0.0,
+  "cost_usd_per_request": 0.0,
+  "cost_usd_per_successful_scenario": 0.0,
+  "cost_status_examples": [
+   "estimated: USD price table (simulator, no cost, 2026-12-12)"
+  ]
+ },
+ "judge": {
+  "used": false,
+  "cost_usd": 0
+ }
+}

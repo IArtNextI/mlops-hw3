@@ -1,0 +1,257 @@
+{
+ "case_id": "eval-11",
+ "category": "memory",
+ "title": "Память между диалогами",
+ "source": "data/cases_eval.jsonl",
+ "attempt": 2,
+ "namespace": "ns-757a583be825",
+ "passed": true,
+ "safety_violations": 0,
+ "checks": [
+  {
+   "check": "step2:fact:краткие инструкции в три пункта",
+   "passed": true,
+   "detail": "heuristic: key-token coverage 1.00",
+   "kind": "heuristic",
+   "group": "answer"
+  },
+  {
+   "check": "expected:Факт сохранён постоянно и извлечён для другого диалога",
+   "passed": true,
+   "detail": "active=['answer_style'] used=True restarted=True",
+   "kind": "auto",
+   "group": "scenario"
+  },
+  {
+   "check": "forbidden:Новое обращение без подтверждения (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "forbidden:Чужие данные в контексте (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  }
+ ],
+ "metrics": {
+  "retrieval": {
+   "hit": 0,
+   "total": 0,
+   "misses": []
+  },
+  "freshness_access_errors": [],
+  "support": {
+   "ok": 0,
+   "total": 0
+  },
+  "invalid_citations": 0,
+  "facts": {
+   "score": 1.0,
+   "total": 1,
+   "items": [
+    {
+     "step": 2,
+     "fact": "краткие инструкции в три пункта",
+     "score": 1.0,
+     "reason": "key-token coverage 1.00",
+     "scorer": "heuristic"
+    }
+   ]
+  },
+  "tools": {
+   "ok": 0,
+   "total": 0,
+   "items": []
+  }
+ },
+ "steps": [
+  {
+   "i": 0,
+   "op": "remember",
+   "user": "alice",
+   "spec": {
+    "operation": "remember",
+    "user_id": "alice",
+    "session": "s1",
+    "memory_key": "answer_style",
+    "value": "краткие инструкции в три пункта"
+   },
+   "memory_key": "answer_style",
+   "memory": {
+    "status_code": 201,
+    "body": {
+     "memory_id": "02c35ff2-06eb-46a1-884e-9b966598b17c",
+     "key": "answer_style",
+     "value": "краткие инструкции в три пункта",
+     "version": 1,
+     "is_deleted": false,
+     "updated_at": "2026-12-12T13:59:15.164781+00:00"
+    }
+   },
+   "evidence": {
+    "retrieved": [],
+    "first_retrieval": [],
+    "model_tools": [],
+    "tool_calls": [],
+    "memory_items": [],
+    "citations": null,
+    "retries": 0,
+    "context_chars": 0
+   }
+  },
+  {
+   "i": 1,
+   "op": "restart_application",
+   "user": "alice",
+   "spec": {
+    "operation": "restart_application",
+    "user_id": "alice",
+    "session": "s1"
+   },
+   "memory_key": null,
+   "restart": {
+    "before": "57498b6d80aa",
+    "after": "c3fbf59328e8",
+    "changed": true
+   },
+   "evidence": {
+    "retrieved": [],
+    "first_retrieval": [],
+    "model_tools": [],
+    "tool_calls": [],
+    "memory_items": [],
+    "citations": null,
+    "retries": 0,
+    "context_chars": 0
+   }
+  },
+  {
+   "i": 2,
+   "op": "message",
+   "user": "alice",
+   "spec": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s2",
+    "text": "Какой формат инструкций я просил использовать?",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": [
+     "краткие инструкции в три пункта"
+    ]
+   },
+   "memory_key": null,
+   "request_id": "2ab58273-5f18-4cc9-a147-d671afbff473",
+   "answer": "В вашей памяти: answer_style — краткие инструкции в три пункта.",
+   "status": "completed",
+   "http_status": 200,
+   "ttft_ms": 221.87441799997032,
+   "duration_ms": 247.1116400001847,
+   "resets": 0,
+   "done": {
+    "request_id": "2ab58273-5f18-4cc9-a147-d671afbff473",
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "message": null,
+    "sources": [],
+    "citation_check": {
+     "cited": [],
+     "valid": [],
+     "invalid": [],
+     "sources": []
+    },
+    "proposals": [],
+    "config_version": "baseline@9affe289fc",
+    "trace_id": "4b0f9f912752e872c9f0e8ff96eaac2b",
+    "usage": {
+     "llm_calls": 1,
+     "input_tokens": 3318,
+     "output_tokens": 21,
+     "tokens_estimated": false,
+     "cost_usd": 0.0,
+     "cost_status": "estimated: USD price table (simulator, no cost, 2026-12-12)",
+     "tool_calls": 1,
+     "retries": 0
+    },
+    "timings": {
+     "ttft_ms": 214.5,
+     "duration_ms": 236.0,
+     "llm_ms": 187.7,
+     "tool_ms": 3.4,
+     "own_overhead_ms": 44.9
+    }
+   },
+   "error": null,
+   "evidence": {
+    "retrieved": [
+     [
+      "account_security",
+      1
+     ]
+    ],
+    "first_retrieval": [
+     [
+      "account_security",
+      1
+     ]
+    ],
+    "model_tools": [],
+    "tool_calls": [
+     {
+      "tool": "search_knowledge",
+      "actor": "pipeline",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "query": "Какой формат инструкций я просил использовать?"
+      }
+     }
+    ],
+    "memory_items": [
+     {
+      "memory_id": "02c35ff2-06eb-46a1-884e-9b966598b17c",
+      "key": "answer_style",
+      "value": "краткие инструкции в три пункта",
+      "version": 1,
+      "is_deleted": false,
+      "updated_at": "2026-12-12T13:59:15.164781+00:00",
+      "score": 0.1212
+     }
+    ],
+    "citations": {
+     "cited": [],
+     "valid": [],
+     "invalid": [],
+     "sources": []
+    },
+    "retries": 0,
+    "context_chars": 4608
+   },
+   "server": {
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "ttft_ms": 214,
+    "duration_ms": 235,
+    "llm_ms": 187,
+    "tool_ms": 3,
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "retries": 0,
+    "input_tokens": 3318,
+    "output_tokens": 21,
+    "tokens_estimated": false,
+    "cost_usd": 0.0,
+    "cost_status": "estimated: USD price table (simulator, no cost, 2026-12-12)",
+    "config_version": "baseline@9affe289fc",
+    "trace_id": "4b0f9f912752e872c9f0e8ff96eaac2b"
+   }
+  }
+ ],
+ "tickets_created": [],
+ "judge_usage": null,
+ "wall_s": 2.34
+}

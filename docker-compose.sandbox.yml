@@ -1,0 +1,29 @@
+# Override for environments WITHOUT Docker Hub access (used while developing
+# this project in a locked-down sandbox). Enable it with
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.sandbox.yml   (in .env)
+# after building the local base images: docker/sandbox/build-base-images.sh
+# Builds use host networking so pip can reach PyPI through the host's proxy;
+# put the proxy CA certificate into docker/certs/*.crt (git-ignored).
+x-sandbox-build: &sandbox-build
+  network: host
+  args:
+    PYTHON_IMAGE: nimbus-sandbox/ubuntu-python:noble-3.12
+    HTTPS_PROXY: ${SANDBOX_HTTPS_PROXY:-}
+
+services:
+  postgres:
+    image: nimbus-sandbox/pgvector:pg16
+  vectordb:
+    image: nimbus-sandbox/pgvector:pg16
+  domain-api:
+    build: *sandbox-build
+  llm-sim:
+    build: *sandbox-build
+  phoenix:
+    build: *sandbox-build
+  app:
+    build: *sandbox-build
+  tools:
+    build: *sandbox-build
+  test:
+    build: *sandbox-build

@@ -1,0 +1,13 @@
+request 1ab7b59c-b6fc-4eb9-b32e-c33ffc99895d status=completed stop=final_answer ttft=458ms dur=640ms trace=0746e2b82e5ebf6b8a61484be2458d04
+- POST /v1/dialogs/{dialog_id}/messages [UNSET] 647.1ms 
+  - fastapi.dependencies [UNSET] 0.5ms 
+  - fastapi.endpoint [UNSET] 1.9ms 
+    - agent.request [UNSET] 644.4ms status=completed stop_reason=final_answer
+      - history.load [UNSET] 0.6ms 
+      - memory.retrieve [UNSET] 1.5ms 
+      - tool.search_knowledge [UNSET] 2.7ms actor=pipeline status=ok attempts=1
+      - context.build [UNSET] 0.2ms 
+      - llm.call [UNSET] 127.6ms step=0 attempt=1 prompt=3642 completion=10 provider_ttft_ms=124.5 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12)
+      - tool.get_account [UNSET] 148.1ms actor=model status=ok attempts=2
+      - llm.call [UNSET] 352.4ms step=1 attempt=1 prompt=3692 completion=86 provider_ttft_ms=124.8 queue_ms=0.0 cost_status=estimated: USD price table (simulator, no cost, 2026-12-12)
+      - result.commit [UNSET] 3.0ms status=completed

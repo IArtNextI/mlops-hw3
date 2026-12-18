@@ -1,0 +1,8 @@
+docker compose exec -T app python -m nimbus.healthcheck
+app            OK    boot_id=d90df52119ad config=baseline@9affe289fc
+main_db        OK    
+vector_store   OK    {"pgvector": "0.6.0"}
+domain_api     OK    
+trace_viewer   OK    {"kind": "phoenix", "exported_batches": 1, "failed_batches": 0, "last_result": "success", "last_error_at": null}
+
+LLM (separate) OK    provider=sim model=nimbus-sim-1 {"reachable": true, "status_code": 200, "simulator": true}

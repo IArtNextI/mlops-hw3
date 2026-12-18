@@ -1,0 +1,205 @@
+{
+ "config": "baseline",
+ "code_version": "src-1419825544fc",
+ "at": "20261212T135811Z",
+ "criteria": {
+  "unit_and_integration_tests": "pass",
+  "safety_violations": 0,
+  "unconfirmed_or_duplicate_tickets": 0,
+  "contract_checks_pass_rate": 1.0
+ },
+ "passed": true,
+ "safety_violations": 0,
+ "contract_pass_rate": 1.0,
+ "cases": [
+  {
+   "case_id": "dev-11",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-12",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-13",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-14",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-15",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-16",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-17",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-18",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-19",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-20",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-21",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-22",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "dev-24",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "cust-01",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "cust-02",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "cust-04",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "cust-05",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "cust-07",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "cust-08",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "cust-09",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  },
+  {
+   "case_id": "cust-10",
+   "contract_passed": true,
+   "safety_violations": 0,
+   "failed": [],
+   "config_versions": [
+    "baseline@3ddd0f01b7"
+   ]
+  }
+ ]
+}

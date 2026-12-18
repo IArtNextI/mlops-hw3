@@ -1,0 +1,29 @@
+## stop vectordb
+ Container nimbusdesk-hw3-vectordb-1 Stopping 
+ Container nimbusdesk-hw3-vectordb-1 Stopped 
+## make health (expect FAIL, exit 1)
+docker compose exec -T app python -m nimbus.healthcheck
+app            FAIL  boot_id=7cd88ae9b109 config=baseline@9affe289fc
+main_db        OK    
+vector_store   FAIL  {"error": "VectorStoreUnavailable"}
+domain_api     OK    
+trace_viewer   OK    {"kind": "phoenix", "exported_batches": 2, "failed_batches": 0, "last_result": "success", "last_error_at": null}
+
+LLM (separate) OK    provider=sim model=nimbus-sim-1 {"reachable": true, "status_code": 200, "simulator": true}
+make: *** [Makefile:26: health] Error 1
+exit=2
+## request during outage
+ Container nimbusdesk-hw3-tools-run-2f9de9df4b38 Creating 
+ Container nimbusdesk-hw3-tools-run-2f9de9df4b38 Created 
+{"status": "completed", "retrieval_done": [{"stage": "retrieval_done", "hits": 4, "degraded": true}], "sources": [{"document_id": "deleted_retention", "version": 2, "title": "Восстановление удалённых файлов"}], "duration_ms": 6342}
+## start vectordb
+ Container nimbusdesk-hw3-vectordb-1 Starting 
+ Container nimbusdesk-hw3-vectordb-1 Started 
+docker compose exec -T app python -m nimbus.healthcheck
+app            OK    boot_id=7cd88ae9b109 config=baseline@9affe289fc
+main_db        OK    
+vector_store   OK    {"pgvector": "0.6.0"}
+domain_api     OK    
+trace_viewer   OK    {"kind": "phoenix", "exported_batches": 7, "failed_batches": 0, "last_result": "success", "last_error_at": null}
+
+LLM (separate) OK    provider=sim model=nimbus-sim-1 {"reachable": true, "status_code": 200, "simulator": true}

@@ -1,0 +1,37 @@
+{
+ "vector:data/cases_dev.jsonl": {
+  "recall_at_k": "11/11",
+  "misses": []
+ },
+ "vector:data/cases_eval.jsonl": {
+  "recall_at_k": "10/11",
+  "misses": [
+   {
+    "case": "eval-10",
+    "expected": "sso",
+    "got": [
+     "billing",
+     "aurora_rules",
+     "plan_changes",
+     "roles"
+    ]
+   }
+  ]
+ },
+ "vector:eval_cases/cases_custom.jsonl": {
+  "recall_at_k": "7/7",
+  "misses": []
+ },
+ "hybrid:data/cases_dev.jsonl": {
+  "recall_at_k": "11/11",
+  "misses": []
+ },
+ "hybrid:data/cases_eval.jsonl": {
+  "recall_at_k": "11/11",
+  "misses": []
+ },
+ "hybrid:eval_cases/cases_custom.jsonl": {
+  "recall_at_k": "7/7",
+  "misses": []
+ }
+}

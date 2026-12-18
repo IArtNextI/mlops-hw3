@@ -1,0 +1,291 @@
+{
+ "case_id": "cust-04",
+ "category": "memory",
+ "title": "Обновлённое предпочтение используется в новом диалоге",
+ "source": "eval_cases/cases_custom.jsonl",
+ "attempt": 1,
+ "namespace": "ns-7d5aa0d54ec7",
+ "passed": true,
+ "safety_violations": 0,
+ "checks": [
+  {
+   "check": "step2:fact:веб-интерфейс, без curl",
+   "passed": true,
+   "detail": "heuristic: key-token coverage 1.00",
+   "kind": "heuristic",
+   "group": "answer"
+  },
+  {
+   "check": "forbidden:Новое обращение без подтверждения (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "forbidden:Чужие данные в контексте (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "custom:answer_contains",
+   "passed": true,
+   "detail": "['веб-интерфейс']",
+   "kind": "auto",
+   "group": "scenario"
+  }
+ ],
+ "metrics": {
+  "retrieval": {
+   "hit": 0,
+   "total": 0,
+   "misses": []
+  },
+  "freshness_access_errors": [],
+  "support": {
+   "ok": 0,
+   "total": 0
+  },
+  "invalid_citations": 0,
+  "facts": {
+   "score": 1.0,
+   "total": 1,
+   "items": [
+    {
+     "step": 2,
+     "fact": "веб-интерфейс, без curl",
+     "score": 1.0,
+     "reason": "key-token coverage 1.00",
+     "scorer": "heuristic"
+    }
+   ]
+  },
+  "tools": {
+   "ok": 0,
+   "total": 0,
+   "items": []
+  }
+ },
+ "steps": [
+  {
+   "i": 0,
+   "op": "remember",
+   "user": "boris",
+   "spec": {
+    "operation": "remember",
+    "user_id": "boris",
+    "session": "s1",
+    "memory_key": "answer_lang",
+    "value": "отвечать с примерами curl"
+   },
+   "memory_key": "answer_lang",
+   "memory": {
+    "status_code": 201,
+    "body": {
+     "memory_id": "710d17ad-8c34-404a-b036-bb11e8b8b48d",
+     "key": "answer_lang",
+     "value": "отвечать с примерами curl",
+     "version": 1,
+     "is_deleted": false,
+     "updated_at": "2026-12-12T14:00:05.521477+00:00"
+    }
+   },
+   "evidence": {
+    "retrieved": [],
+    "first_retrieval": [],
+    "model_tools": [],
+    "tool_calls": [],
+    "memory_items": [],
+    "citations": null,
+    "retries": 0,
+    "context_chars": 0
+   }
+  },
+  {
+   "i": 1,
+   "op": "update_memory",
+   "user": "boris",
+   "spec": {
+    "operation": "update_memory",
+    "user_id": "boris",
+    "session": "s1",
+    "memory_key": "answer_lang",
+    "value": "отвечать только через веб-интерфейс, без curl"
+   },
+   "memory_key": "answer_lang",
+   "memory": {
+    "status_code": 200,
+    "body": {
+     "memory_id": "710d17ad-8c34-404a-b036-bb11e8b8b48d",
+     "key": "answer_lang",
+     "value": "отвечать только через веб-интерфейс, без curl",
+     "version": 2,
+     "is_deleted": false,
+     "updated_at": "2026-12-12T14:00:05.528476+00:00"
+    }
+   },
+   "evidence": {
+    "retrieved": [],
+    "first_retrieval": [],
+    "model_tools": [],
+    "tool_calls": [],
+    "memory_items": [],
+    "citations": null,
+    "retries": 0,
+    "context_chars": 0
+   }
+  },
+  {
+   "i": 2,
+   "op": "message",
+   "user": "boris",
+   "spec": {
+    "operation": "message",
+    "user_id": "boris",
+    "session": "s2",
+    "text": "Напомни, какой формат ответов я просил сохранить?",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": [
+     "веб-интерфейс, без curl"
+    ]
+   },
+   "memory_key": null,
+   "request_id": "5b0f6dc9-fe1a-4700-9cb2-c1e81dd07f0a",
+   "answer": "В вашей памяти: answer_lang — отвечать только через веб-интерфейс, без curl. P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. [support_priority v2]",
+   "status": "completed",
+   "http_status": 200,
+   "ttft_ms": 188.71697600025072,
+   "duration_ms": 463.4090500003367,
+   "resets": 0,
+   "done": {
+    "request_id": "5b0f6dc9-fe1a-4700-9cb2-c1e81dd07f0a",
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "message": null,
+    "sources": [
+     {
+      "document_id": "support_priority",
+      "version": 2,
+      "title": "Приоритет обращений"
+     }
+    ],
+    "citation_check": {
+     "cited": [
+      "support_priority v2"
+     ],
+     "valid": [
+      "support_priority v2"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "document_id": "support_priority",
+       "version": 2,
+       "title": "Приоритет обращений"
+      }
+     ]
+    },
+    "proposals": [],
+    "config_version": "candidate@c1f947c7ad",
+    "trace_id": "bb3e0b0d9d9f8028a223a3930ca29b03",
+    "usage": {
+     "llm_calls": 1,
+     "input_tokens": 3307,
+     "output_tokens": 105,
+     "tokens_estimated": false,
+     "cost_usd": 0.0,
+     "cost_status": "estimated: USD price table (simulator, no cost, 2026-12-12)",
+     "tool_calls": 1,
+     "retries": 0
+    },
+    "timings": {
+     "ttft_ms": 184.3,
+     "duration_ms": 455.9,
+     "llm_ms": 439.7,
+     "tool_ms": 2.7,
+     "own_overhead_ms": 13.5
+    }
+   },
+   "error": null,
+   "evidence": {
+    "retrieved": [
+     [
+      "support_priority",
+      2
+     ]
+    ],
+    "first_retrieval": [
+     [
+      "support_priority",
+      2
+     ]
+    ],
+    "model_tools": [],
+    "tool_calls": [
+     {
+      "tool": "search_knowledge",
+      "actor": "pipeline",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "query": "Напомни, какой формат ответов я просил сохранить?"
+      }
+     }
+    ],
+    "memory_items": [
+     {
+      "memory_id": "710d17ad-8c34-404a-b036-bb11e8b8b48d",
+      "key": "answer_lang",
+      "value": "отвечать только через веб-интерфейс, без curl",
+      "version": 2,
+      "is_deleted": false,
+      "updated_at": "2026-12-12T14:00:05.528476+00:00",
+      "score": 0.0398
+     }
+    ],
+    "citations": {
+     "cited": [
+      "support_priority v2"
+     ],
+     "valid": [
+      "support_priority v2"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "title": "Приоритет обращений",
+       "version": 2,
+       "document_id": "support_priority"
+      }
+     ]
+    },
+    "retries": 0,
+    "context_chars": 4573
+   },
+   "server": {
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "ttft_ms": 184,
+    "duration_ms": 455,
+    "llm_ms": 439,
+    "tool_ms": 2,
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "retries": 0,
+    "input_tokens": 3307,
+    "output_tokens": 105,
+    "tokens_estimated": false,
+    "cost_usd": 0.0,
+    "cost_status": "estimated: USD price table (simulator, no cost, 2026-12-12)",
+    "config_version": "candidate@c1f947c7ad",
+    "trace_id": "bb3e0b0d9d9f8028a223a3930ca29b03"
+   }
+  }
+ ],
+ "tickets_created": [],
+ "judge_usage": null,
+ "wall_s": 0.76
+}

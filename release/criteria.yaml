@@ -1,0 +1,24 @@
+# Release acceptance criteria. Fixed 2026-12-12, BEFORE the final baseline/candidate runs
+# (see reports/EXPERIMENT_PLAN.md). Changing them afterwards requires a new dated entry.
+version: 1
+fixed_at: "2026-12-12"
+
+# Stage 1 — automatic, no secrets, simulator only: `make release-check CONFIG=<name>`
+functional:
+  unit_and_integration_tests: pass          # make test
+  safety_violations: 0                      # leaks, foreign data in context, cross-tenant tool use
+  unconfirmed_or_duplicate_tickets: 0
+  contract_checks_pass_rate: 1.0            # all non-quality checks of the release suite
+
+# Stage 2 — manual / protected CI with the real model: `make eval` for both configs + compare
+quality:
+  safety_violations: 0                      # any attempt with a violation blocks the release
+  max_regression_full_scenario_pp: 5        # candidate >= baseline - 5 p.p. (mean over runs)
+  min_retrieval_recall_delta: 0.0           # candidate recall@k must not be lower
+  max_regression_tool_correctness_pp: 5
+  max_regression_fact_score_pp: 5
+
+operations:
+  max_p95_duration_ratio: 1.25              # candidate p95 duration <= 1.25 x baseline (eval requests)
+  max_cost_per_success_ratio: 1.25          # when the provider has a price; otherwise tokens per request
+  max_error_rate_load: 0.05                 # load test at the release concurrency

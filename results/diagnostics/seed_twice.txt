@@ -1,0 +1,68 @@
+ Container nimbusdesk-hw3-tools-run-0786b2f6266f Creating 
+ Container nimbusdesk-hw3-tools-run-0786b2f6266f Created 
+{
+  "migrations": {
+    "main": [],
+    "vec": []
+  },
+  "corpus": {
+    "corpus_version": "69820e08330a",
+    "documents": {
+      "inserted": 0,
+      "updated": 0,
+      "unchanged": 27
+    },
+    "demoted": 0,
+    "withdrawn": 0,
+    "indexes": {
+      "hashing512-c600o1-ae2ee2": {
+        "chunks_inserted": 0,
+        "chunks_unchanged": 27,
+        "chunks_removed": 0,
+        "vectors_upserted": 0,
+        "vectors_metadata_synced": 0,
+        "vector_error": null,
+        "vectors_removed": 0
+      }
+    }
+  },
+  "domain": {
+    "namespace": "default",
+    "seed_tickets_inserted": 0,
+    "tickets_total": 4
+  }
+}
+ Container nimbusdesk-hw3-tools-run-1e7377a75c9b Creating 
+ Container nimbusdesk-hw3-tools-run-1e7377a75c9b Created 
+{
+  "migrations": {
+    "main": [],
+    "vec": []
+  },
+  "corpus": {
+    "corpus_version": "69820e08330a",
+    "documents": {
+      "inserted": 0,
+      "updated": 0,
+      "unchanged": 27
+    },
+    "demoted": 0,
+    "withdrawn": 0,
+    "indexes": {
+      "hashing512-c600o1-ae2ee2": {
+        "chunks_inserted": 0,
+        "chunks_unchanged": 27,
+        "chunks_removed": 0,
+        "vectors_upserted": 0,
+        "vectors_metadata_synced": 0,
+        "vector_error": null,
+        "vectors_removed": 0
+      }
+    }
+  },
+  "domain": {
+    "namespace": "default",
+    "seed_tickets_inserted": 0,
+    "tickets_total": 4
+  }
+}

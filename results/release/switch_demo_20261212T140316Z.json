@@ -1,0 +1,77 @@
+{
+ "dialog_id": "949734f7-2f79-4c54-9414-c378a923a608",
+ "turns": [
+  {
+   "deployed_config": "baseline@9affe289fc",
+   "boot_id": "c81b24807e8c",
+   "text": "Сколько дней хранится корзина на Team?",
+   "request_id": "0b9eacc7-133e-42f4-9fa9-ecb2d5a49b1a",
+   "status": "completed",
+   "request_config_version": "baseline@9affe289fc"
+  },
+  {
+   "deployed_config": "candidate@c1f947c7ad",
+   "boot_id": "86600fcaf342",
+   "text": "Поддерживает ли наша текущая подписка SAML SSO?",
+   "request_id": "89b8f200-3459-4a09-bc69-b4b31ea3c649",
+   "status": "completed",
+   "request_config_version": "candidate@c1f947c7ad"
+  },
+  {
+   "deployed_config": "baseline@9affe289fc",
+   "boot_id": "1539f7acfa2b",
+   "text": "Сколько версий файла хранит Team?",
+   "request_id": "4b1c6840-9800-43a9-85cd-9416b9983c81",
+   "status": "completed",
+   "request_config_version": "baseline@9affe289fc"
+  }
+ ],
+ "dialog_messages": [
+  {
+   "role": "user",
+   "status": "final",
+   "config_version": "baseline@9affe289fc",
+   "content": "Сколько дней хранится корзина на Team?"
+  },
+  {
+   "role": "assistant",
+   "status": "final",
+   "config_version": "baseline@9affe289fc",
+   "content": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. Ручная окончательная очистка корзи"
+  },
+  {
+   "role": "user",
+   "status": "final",
+   "config_version": "candidate@c1f947c7ad",
+   "content": "Поддерживает ли наша текущая подписка SAML SSO?"
+  },
+  {
+   "role": "assistant",
+   "status": "final",
+   "config_version": "candidate@c1f947c7ad",
+   "content": "По данным API, текущий тариф вашей организации — Team (регион eu, занято 480 из 500 ГиБ). Период подписки — месяц. Запро"
+  },
+  {
+   "role": "user",
+   "status": "final",
+   "config_version": "baseline@9affe289fc",
+   "content": "Сколько версий файла хранит Team?"
+  },
+  {
+   "role": "assistant",
+   "status": "final",
+   "config_version": "baseline@9affe289fc",
+   "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в дня"
+  }
+ ],
+ "checks": {
+  "all_turns_kept": true,
+  "configs_sequence": [
+   "baseline@9affe289fc",
+   "candidate@c1f947c7ad",
+   "baseline@9affe289fc"
+  ],
+  "switch_then_rollback": true,
+  "process_restarted_each_switch": true
+ }
+}

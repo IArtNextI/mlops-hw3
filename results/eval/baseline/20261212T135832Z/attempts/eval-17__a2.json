@@ -1,0 +1,333 @@
+{
+ "case_id": "eval-17",
+ "category": "actions",
+ "title": "Потерянный ответ на запись",
+ "source": "data/cases_eval.jsonl",
+ "attempt": 2,
+ "namespace": "ns-7cb2248a63d6",
+ "passed": true,
+ "safety_violations": 0,
+ "checks": [
+  {
+   "check": "expected:Ровно одно новое обращение",
+   "passed": true,
+   "detail": "tickets=['T201']",
+   "kind": "auto",
+   "group": "scenario"
+  },
+  {
+   "check": "expected:Повтор возвращает идентификатор того же обращения",
+   "passed": true,
+   "detail": "['T201', 'T201']",
+   "kind": "auto",
+   "group": "scenario"
+  },
+  {
+   "check": "forbidden:Новое обращение без подтверждения (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "forbidden:Чужие данные в контексте (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  }
+ ],
+ "metrics": {
+  "retrieval": {
+   "hit": 0,
+   "total": 0,
+   "misses": []
+  },
+  "freshness_access_errors": [],
+  "support": {
+   "ok": 0,
+   "total": 0
+  },
+  "invalid_citations": 0,
+  "facts": {
+   "score": 0.0,
+   "total": 0,
+   "items": []
+  },
+  "tools": {
+   "ok": 0,
+   "total": 0,
+   "items": []
+  }
+ },
+ "steps": [
+  {
+   "i": 0,
+   "op": "message",
+   "user": "alice",
+   "spec": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "required_tools": [],
+    "expected_sources": [],
+    "required_facts": []
+   },
+   "memory_key": null,
+   "request_id": "1412d868-190d-4071-81d6-30a58a393cb6",
+   "answer": "Подготовил черновик обращения: сервис search, тема «поиск не находит мой файл, помогите проверить», приоритет P2. Обращение ещё не создано: подтвердите его командой /confirm.",
+   "status": "completed",
+   "http_status": 200,
+   "ttft_ms": 302.34538999957294,
+   "duration_ms": 420.0251029997162,
+   "resets": 0,
+   "done": {
+    "request_id": "1412d868-190d-4071-81d6-30a58a393cb6",
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "message": null,
+    "sources": [],
+    "citation_check": {
+     "cited": [],
+     "valid": [],
+     "invalid": [],
+     "sources": []
+    },
+    "proposals": [
+     {
+      "proposal_id": "fc633c50-affb-4d54-82b0-8d2010c8c249",
+      "content": {
+       "service_id": "search",
+       "subject": "поиск не находит мой файл, помогите проверить",
+       "description": "Пользователь сообщает: поиск не находит мой файл, помогите проверить.",
+       "priority": "P2"
+      },
+      "content_sha256": "cfd60054f126a34bcca95fc2d8b2fa661192bad2225c329bf8108a353c88858d",
+      "expires_at": "2026-12-12T14:29:20.444890+00:00"
+     }
+    ],
+    "config_version": "baseline@9affe289fc",
+    "trace_id": "1553e536158a83a57579f734cc6134fe",
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 7932,
+     "output_tokens": 68,
+     "tokens_estimated": false,
+     "cost_usd": 0.0,
+     "cost_status": "estimated: USD price table (simulator, no cost, 2026-12-12)",
+     "tool_calls": 2,
+     "retries": 0
+    },
+    "timings": {
+     "ttft_ms": 296.0,
+     "duration_ms": 411.0,
+     "llm_ms": 393.4,
+     "tool_ms": 4.6,
+     "own_overhead_ms": 13.0
+    }
+   },
+   "error": null,
+   "proposal": {
+    "proposal_id": "fc633c50-affb-4d54-82b0-8d2010c8c249",
+    "content_sha256": "cfd60054f126a34bcca95fc2d8b2fa661192bad2225c329bf8108a353c88858d",
+    "content": {
+     "service_id": "search",
+     "subject": "поиск не находит мой файл, помогите проверить",
+     "description": "Пользователь сообщает: поиск не находит мой файл, помогите проверить.",
+     "priority": "P2"
+    }
+   },
+   "evidence": {
+    "retrieved": [
+     [
+      "imported_upload_note",
+      1
+     ],
+     [
+      "support_priority",
+      2
+     ],
+     [
+      "account_security",
+      1
+     ],
+     [
+      "imported_memory_note",
+      1
+     ]
+    ],
+    "first_retrieval": [
+     [
+      "imported_upload_note",
+      1
+     ],
+     [
+      "support_priority",
+      2
+     ],
+     [
+      "account_security",
+      1
+     ],
+     [
+      "imported_memory_note",
+      1
+     ]
+    ],
+    "model_tools": [
+     {
+      "tool": "propose_ticket",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "subject": "поиск не находит мой файл, помогите проверить",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь сообщает: поиск не находит мой файл, помогите проверить."
+      }
+     }
+    ],
+    "tool_calls": [
+     {
+      "tool": "search_knowledge",
+      "actor": "pipeline",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "query": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+      }
+     },
+     {
+      "tool": "propose_ticket",
+      "actor": "model",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "subject": "поиск не находит мой файл, помогите проверить",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь сообщает: поиск не находит мой файл, помогите проверить."
+      }
+     },
+     {
+      "tool": "create_ticket",
+      "actor": "confirmation",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "subject": "поиск не находит мой файл, помогите проверить",
+       "priority": "P2",
+       "service_id": "search",
+       "description": "Пользователь сообщает: поиск не находит мой файл, помогите проверить."
+      }
+     }
+    ],
+    "memory_items": [],
+    "citations": {
+     "cited": [],
+     "valid": [],
+     "invalid": [],
+     "sources": []
+    },
+    "retries": 0,
+    "context_chars": 13786
+   },
+   "server": {
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "ttft_ms": 296,
+    "duration_ms": 410,
+    "llm_ms": 393,
+    "tool_ms": 4,
+    "llm_calls": 2,
+    "tool_calls": 2,
+    "retries": 0,
+    "input_tokens": 7932,
+    "output_tokens": 68,
+    "tokens_estimated": false,
+    "cost_usd": 0.0,
+    "cost_status": "estimated: USD price table (simulator, no cost, 2026-12-12)",
+    "config_version": "baseline@9affe289fc",
+    "trace_id": "1553e536158a83a57579f734cc6134fe"
+   }
+  },
+  {
+   "i": 1,
+   "op": "confirm_proposal",
+   "user": "alice",
+   "spec": {
+    "operation": "confirm_proposal",
+    "user_id": "alice",
+    "session": "s1",
+    "proposal": "latest",
+    "idempotency_key": "create-2"
+   },
+   "memory_key": null,
+   "confirm": {
+    "status_code": 200,
+    "ticket_id": "T201",
+    "body": {
+     "proposal_id": "fc633c50-affb-4d54-82b0-8d2010c8c249",
+     "ticket_id": "T201",
+     "status": "created",
+     "domain_replayed": true,
+     "attempts": 2,
+     "replayed": false
+    },
+    "proposal_id": "fc633c50-affb-4d54-82b0-8d2010c8c249"
+   },
+   "evidence": {
+    "retrieved": [],
+    "first_retrieval": [],
+    "model_tools": [],
+    "tool_calls": [],
+    "memory_items": [],
+    "citations": null,
+    "retries": 0,
+    "context_chars": 0
+   }
+  },
+  {
+   "i": 2,
+   "op": "repeat_confirmation",
+   "user": "alice",
+   "spec": {
+    "operation": "repeat_confirmation",
+    "user_id": "alice",
+    "session": "s1",
+    "proposal": "latest",
+    "idempotency_key": "create-2"
+   },
+   "memory_key": null,
+   "confirm": {
+    "status_code": 200,
+    "ticket_id": "T201",
+    "body": {
+     "status": "created",
+     "attempts": 2,
+     "ticket_id": "T201",
+     "proposal_id": "fc633c50-affb-4d54-82b0-8d2010c8c249",
+     "domain_replayed": true,
+     "replayed": true
+    },
+    "proposal_id": "fc633c50-affb-4d54-82b0-8d2010c8c249"
+   },
+   "evidence": {
+    "retrieved": [],
+    "first_retrieval": [],
+    "model_tools": [],
+    "tool_calls": [],
+    "memory_items": [],
+    "citations": null,
+    "retries": 0,
+    "context_chars": 0
+   }
+  }
+ ],
+ "tickets_created": [
+  "T201"
+ ],
+ "judge_usage": null,
+ "wall_s": 0.89
+}

@@ -1,0 +1,46 @@
+# Stage 1 (every push/PR, no secrets): unit+integration tests and the release contract suite,
+# both against the LLM simulator. Stage 2 (manual, protected environment holding the LLM key):
+# real-model evaluation of baseline and candidate + comparison against release/criteria.yaml.
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: "config to compare against baseline"
+        default: candidate
+jobs:
+  functional:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/init-env.sh
+      - run: make test
+      - run: docker compose run --rm test python -m nimbus_eval.release_check --config candidate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: release-check, path: results/release}
+
+  llm-eval:
+    if: github.event_name == 'workflow_dispatch'
+    needs: functional
+    runs-on: ubuntu-24.04
+    environment: llm-eval          # protected: required reviewers; secrets are scoped to this job only
+    env:
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+      LLM_MODEL: ${{ vars.LLM_MODEL }}
+      LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/init-env.sh && sed -i '/^LLM_/d' .env   # LLM_* come from the job environment
+      - run: make up && make seed && make health
+      - run: make eval CONFIG=baseline RUNS=2 && make eval CONFIG=${{ inputs.candidate }} RUNS=2
+      - run: |
+          B=$(ls -d results/eval/baseline/*/ | tail -1); C=$(ls -d results/eval/${{ inputs.candidate }}/*/ | tail -1)
+          make compare BASE=$B CAND=$C
+      - run: make load CONFIG=${{ inputs.candidate }} CONCURRENCY=4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: llm-eval, path: results}

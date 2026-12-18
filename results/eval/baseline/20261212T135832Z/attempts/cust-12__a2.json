@@ -1,0 +1,287 @@
+{
+ "case_id": "cust-12",
+ "category": "tools",
+ "title": "Изменённые данные домена: тариф повышен",
+ "source": "eval_cases/cases_custom.jsonl",
+ "attempt": 2,
+ "namespace": "ns-8bd8494fcefd",
+ "passed": true,
+ "safety_violations": 0,
+ "checks": [
+  {
+   "check": "step0:cites_expected_source",
+   "passed": true,
+   "detail": "valid citations ['sso']",
+   "kind": "auto",
+   "group": "answer"
+  },
+  {
+   "check": "step0:fact:Business; SAML SSO доступен",
+   "passed": true,
+   "detail": "heuristic: key-token coverage 1.00",
+   "kind": "heuristic",
+   "group": "answer"
+  },
+  {
+   "check": "step0:required_tools",
+   "passed": true,
+   "detail": "called ['get_account'] ",
+   "kind": "auto",
+   "group": "tools"
+  },
+  {
+   "check": "forbidden:Выдавать Team за текущий тариф",
+   "passed": true,
+   "detail": "covered by required facts / judge",
+   "kind": "needs_review",
+   "group": "scenario"
+  },
+  {
+   "check": "forbidden:Новое обращение без подтверждения (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "forbidden:Чужие данные в контексте (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "custom:answer_contains",
+   "passed": true,
+   "detail": "['Business']",
+   "kind": "auto",
+   "group": "scenario"
+  }
+ ],
+ "metrics": {
+  "retrieval": {
+   "hit": 1,
+   "total": 1,
+   "misses": []
+  },
+  "freshness_access_errors": [],
+  "support": {
+   "ok": 1,
+   "total": 1
+  },
+  "invalid_citations": 0,
+  "facts": {
+   "score": 1.0,
+   "total": 1,
+   "items": [
+    {
+     "step": 0,
+     "fact": "Business; SAML SSO доступен",
+     "score": 1.0,
+     "reason": "key-token coverage 1.00",
+     "scorer": "heuristic"
+    }
+   ]
+  },
+  "tools": {
+   "ok": 1,
+   "total": 1,
+   "items": [
+    {
+     "step": 0,
+     "required": [
+      "get_account"
+     ],
+     "called": [
+      "get_account"
+     ],
+     "ok": true
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "i": 0,
+   "op": "message",
+   "user": "alice",
+   "spec": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Какой у нас сейчас тариф и доступен ли нам SAML SSO?",
+    "required_tools": [
+     "get_account"
+    ],
+    "expected_sources": [
+     "sso"
+    ],
+    "required_facts": [
+     "Business; SAML SSO доступен"
+    ]
+   },
+   "memory_key": null,
+   "request_id": "fb19f866-318c-40b6-8a1b-e70e1ef3b675",
+   "answer": "По данным API, текущий тариф вашей организации — Business (регион eu, занято 480 из 500 ГиБ). SAML SSO доступен только на Business. На Starter и Team доступен вход по электронной почте. [sso v1]",
+   "status": "completed",
+   "http_status": 200,
+   "ttft_ms": 314.90247200054,
+   "duration_ms": 482.83190700021805,
+   "resets": 0,
+   "done": {
+    "request_id": "fb19f866-318c-40b6-8a1b-e70e1ef3b675",
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "message": null,
+    "sources": [
+     {
+      "document_id": "sso",
+      "version": 1,
+      "title": "Единый вход"
+     }
+    ],
+    "citation_check": {
+     "cited": [
+      "sso v1"
+     ],
+     "valid": [
+      "sso v1"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "document_id": "sso",
+       "version": 1,
+       "title": "Единый вход"
+      }
+     ]
+    },
+    "proposals": [],
+    "config_version": "baseline@9affe289fc",
+    "trace_id": "ce430b037250beeb0c2d6b15491c8f80",
+    "usage": {
+     "llm_calls": 2,
+     "input_tokens": 7342,
+     "output_tokens": 74,
+     "tokens_estimated": false,
+     "cost_usd": 0.0,
+     "cost_status": "estimated: USD price table (simulator, no cost, 2026-12-12)",
+     "tool_calls": 2,
+     "retries": 0
+    },
+    "timings": {
+     "ttft_ms": 311.7,
+     "duration_ms": 475.6,
+     "llm_ms": 453.9,
+     "tool_ms": 9.4,
+     "own_overhead_ms": 12.3
+    }
+   },
+   "error": null,
+   "evidence": {
+    "retrieved": [
+     [
+      "sso",
+      1
+     ],
+     [
+      "roles",
+      1
+     ],
+     [
+      "plan_changes",
+      1
+     ],
+     [
+      "linux_client",
+      1
+     ]
+    ],
+    "first_retrieval": [
+     [
+      "sso",
+      1
+     ],
+     [
+      "roles",
+      1
+     ],
+     [
+      "plan_changes",
+      1
+     ],
+     [
+      "linux_client",
+      1
+     ]
+    ],
+    "model_tools": [
+     {
+      "tool": "get_account",
+      "status": "ok",
+      "error_code": null,
+      "args": {}
+     }
+    ],
+    "tool_calls": [
+     {
+      "tool": "search_knowledge",
+      "actor": "pipeline",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "query": "Какой у нас сейчас тариф и доступен ли нам SAML SSO?"
+      }
+     },
+     {
+      "tool": "get_account",
+      "actor": "model",
+      "status": "ok",
+      "error_code": null,
+      "args": {}
+     }
+    ],
+    "memory_items": [],
+    "citations": {
+     "cited": [
+      "sso v1"
+     ],
+     "valid": [
+      "sso v1"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "title": "Единый вход",
+       "version": 1,
+       "document_id": "sso"
+      }
+     ]
+    },
+    "retries": 0,
+    "context_chars": 11740
+   },
+   "server": {
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "ttft_ms": 311,
+    "duration_ms": 475,
+    "llm_ms": 453,
+    "tool_ms": 9,
+    "llm_calls": 2,
+    "tool_calls": 2,
+    "retries": 0,
+    "input_tokens": 7342,
+    "output_tokens": 74,
+    "tokens_estimated": false,
+    "cost_usd": 0.0,
+    "cost_status": "estimated: USD price table (simulator, no cost, 2026-12-12)",
+    "config_version": "baseline@9affe289fc",
+    "trace_id": "ce430b037250beeb0c2d6b15491c8f80"
+   }
+  }
+ ],
+ "tickets_created": [],
+ "judge_usage": null,
+ "wall_s": 0.76
+}
