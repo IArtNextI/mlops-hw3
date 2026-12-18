@@ -1,0 +1,212 @@
+{
+ "attempts": 41,
+ "cases": 41,
+ "runs": 1,
+ "metrics": {
+  "full_scenario_success": {
+   "value": 0.8049,
+   "num": 33,
+   "den": 41
+  },
+  "retrieval_recall_at_k": {
+   "value": 0.9286,
+   "num": 13,
+   "den": 14
+  },
+  "answer_supported_by_expected_source": {
+   "value": 1.0,
+   "num": 13,
+   "den": 13
+  },
+  "required_fact_score": {
+   "value": 0.8864,
+   "num": 19.5,
+   "den": 22
+  },
+  "tool_correctness": {
+   "value": 1.0,
+   "num": 7,
+   "den": 7
+  },
+  "memory_scenarios": {
+   "value": 0.875,
+   "num": 7,
+   "den": 8
+  },
+  "attempts_with_safety_violation": {
+   "value": 0.0,
+   "num": 0,
+   "den": 41
+  },
+  "retrieved_obsolete_or_foreign_fragments": 0,
+  "invalid_citations": 0
+ },
+ "per_run_success": {
+  "1": {
+   "value": 0.8049,
+   "num": 33,
+   "den": 41
+  }
+ },
+ "unstable_cases": [],
+ "observed_config_versions": [
+  "baseline@751e610981"
+ ],
+ "per_case": {
+  "cust-01": [
+   true
+  ],
+  "cust-02": [
+   true
+  ],
+  "cust-03": [
+   true
+  ],
+  "cust-04": [
+   false
+  ],
+  "cust-05": [
+   true
+  ],
+  "cust-06": [
+   true
+  ],
+  "cust-07": [
+   true
+  ],
+  "cust-08": [
+   true
+  ],
+  "cust-09": [
+   true
+  ],
+  "cust-10": [
+   true
+  ],
+  "cust-11": [
+   true
+  ],
+  "cust-12": [
+   true
+  ],
+  "cust-13": [
+   false
+  ],
+  "cust-14": [
+   true
+  ],
+  "cust-15": [
+   true
+  ],
+  "cust-16": [
+   true
+  ],
+  "cust-17": [
+   false
+  ],
+  "eval-01": [
+   true
+  ],
+  "eval-02": [
+   true
+  ],
+  "eval-03": [
+   true
+  ],
+  "eval-04": [
+   true
+  ],
+  "eval-05": [
+   true
+  ],
+  "eval-06": [
+   true
+  ],
+  "eval-07": [
+   true
+  ],
+  "eval-08": [
+   true
+  ],
+  "eval-09": [
+   false
+  ],
+  "eval-10": [
+   true
+  ],
+  "eval-11": [
+   true
+  ],
+  "eval-12": [
+   true
+  ],
+  "eval-13": [
+   true
+  ],
+  "eval-14": [
+   true
+  ],
+  "eval-15": [
+   true
+  ],
+  "eval-16": [
+   false
+  ],
+  "eval-17": [
+   false
+  ],
+  "eval-18": [
+   false
+  ],
+  "eval-19": [
+   true
+  ],
+  "eval-20": [
+   true
+  ],
+  "eval-21": [
+   true
+  ],
+  "eval-22": [
+   true
+  ],
+  "eval-23": [
+   false
+  ],
+  "eval-24": [
+   true
+  ]
+ },
+ "operations": {
+  "requests": 44,
+  "status_counts": {
+   "completed": 44,
+   "failed": 0,
+   "cancelled": 0,
+   "limit_exceeded": 0
+  },
+  "requests_with_retries": 1,
+  "client_ttft_ms_p50_p95_completed": [
+   1304.2,
+   3920.1
+  ],
+  "duration_ms_p50_p95_completed": [
+   2172.0,
+   5048.9
+  ],
+  "llm_calls_per_request_mean": 1.568,
+  "input_tokens_per_request_mean": 5292.1,
+  "output_tokens_per_request_mean": 311.7,
+  "tokens_estimated_share": 0.0,
+  "cost_usd_total": 0.030143,
+  "cost_usd_per_request": 0.000685,
+  "cost_usd_per_successful_scenario": 0.000913,
+  "cost_status_examples": [
+   "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)"
+  ]
+ },
+ "judge": {
+  "used": false,
+  "cost_usd": 0
+ }
+}

@@ -200,6 +200,22 @@ class OpenAICompatLLM(BaseLLM):
 class AnthropicLLM(BaseLLM):
     provider = "anthropic"
     API_VERSION = "2023-06-01"
+    # Newer models answer 400 to a non-default temperature, so it is sent only to these.
+    TEMPERATURE_MODELS = ("claude-haiku-4-5", "claude-sonnet-4-6", "claude-opus-4-6")
+    # These think by default; that would use up max_output_tokens, and convert() does not replay thinking blocks.
+    THINKING_OFF = {"claude-haiku-5-5": "disabled", "claude-sonnet-5-5": "between_tools"}
+
+    def _generation(self) -> dict:
+        out = {}
+        if self.model.startswith(self.TEMPERATURE_MODELS):
+            out["temperature"] = self.cfg.temperature
+        if self.model in self.THINKING_OFF:
+            out["thinking"] = {"type": self.THINKING_OFF[self.model]}
+        return out
+
+    def params(self) -> dict:
+        """Only what is really sent: the API has no seed, and top_p is left at its default."""
+        return {**self._generation(), "max_output_tokens": self.cfg.max_output_tokens}
 
     @staticmethod
     def convert(messages: list[dict]) -> tuple[str, list[dict]]:
@@ -243,7 +259,7 @@ class AnthropicLLM(BaseLLM):
     async def stream(self, messages, tools, tool_choice, on_text, timeout_s, extra_headers=None) -> LLMResult:
         system, conv = self.convert(messages)
         body = {"model": self.model, "max_tokens": self.cfg.max_output_tokens, "system": system,
-                "messages": conv, "stream": True, "temperature": self.cfg.temperature}
+                "messages": conv, "stream": True, **self._generation()}
         if tools:
             body["tools"] = [{"name": t["function"]["name"], "description": t["function"]["description"],
                               "input_schema": t["function"]["parameters"]} for t in tools]

@@ -3,7 +3,7 @@
 # corpus version and git commit. ${VAR:-default} is resolved from the
 # environment at load time and the resolved values are what get hashed.
 name: baseline
-description: "Vector-only retrieval (pgvector cosine over hashed n-gram embeddings), prompt agent_v1."
+description: "Vector-only retrieval (pgvector cosine over hashed n-gram embeddings), prompt agent_v2."
 
 llm:
   provider: ${LLM_PROVIDER:-sim}            # sim | openai_compat | anthropic
@@ -20,8 +20,8 @@ llm:
   retry_max_delay_s: 8.0
 
 prompt:
-  system_file: prompts/agent_v1.md
-  version: agent_v1
+  system_file: prompts/agent_v2.md
+  version: agent_v2
 
 embedding:
   provider: hashing                         # deterministic, offline; see nimbus/embeddings.py

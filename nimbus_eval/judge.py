@@ -2,7 +2,9 @@
 
 Enabled when JUDGE_PROVIDER (openai_compat|anthropic), JUDGE_MODEL and
 JUDGE_API_KEY are set; otherwise the heuristic key-token scorer is used.
-Judge cost is accounted separately from the agent's cost.
+Judge cost (JUDGE_PRICE_IN/OUT, USD per 1M tokens) is accounted separately from
+the agent's cost. If the judge fails after its retries, the facts of that step
+fall back to the heuristic; every fact records its scorer and the failures are counted.
 
 Published scale per required fact:
   2 -> fact stated correctly (numbers, units, polarity, qualifiers)        -> 1.0
@@ -17,7 +19,7 @@ import os
 import re
 
 from nimbus.config import LLMConfig
-from nimbus.llm import make_llm
+from nimbus.llm import LLMError, make_llm
 
 PROMPT_VERSION = "judge_v1"
 PROMPT = """Ты — строгий оценщик ответов агента поддержки. Оцени, содержит ли ОТВЕТ каждый ОБЯЗАТЕЛЬНЫЙ ФАКТ.
@@ -40,13 +42,19 @@ def describe() -> dict:
     if not enabled():
         return {"enabled": False, "scorer": "heuristic key-token coverage (nimbus_eval/checks.py:fact_score)"}
     return {"enabled": True, "provider": os.environ["JUDGE_PROVIDER"], "model": os.environ["JUDGE_MODEL"],
-            "prompt_version": PROMPT_VERSION, "temperature": 0.0, "scale": "0/1/2 -> 0/0.5/1"}
+            "prompt_version": PROMPT_VERSION, "params": make_llm(_cfg()).params(),
+            "price_usd_per_1m": {"input": _price("IN"), "output": _price("OUT")}, "scale": "0/1/2 -> 0/0.5/1"}
+
+
+def _price(side: str) -> float:
+    return float(os.environ.get(f"JUDGE_PRICE_{side}") or 0)
 
 
 def _cfg() -> LLMConfig:
+    default_url = {"anthropic": "https://api.anthropic.com"}.get(os.environ["JUDGE_PROVIDER"], "https://api.openai.com/v1")
     return LLMConfig(provider=os.environ["JUDGE_PROVIDER"], model=os.environ["JUDGE_MODEL"],
-                     base_url=os.environ.get("JUDGE_BASE_URL", "https://api.openai.com/v1"),
-                     api_key_env="JUDGE_API_KEY", temperature=0.0, max_output_tokens=400, timeout_s=60, max_retries=2)
+                     base_url=os.environ.get("JUDGE_BASE_URL") or default_url,
+                     api_key_env="JUDGE_API_KEY", temperature=0.0, max_output_tokens=800, timeout_s=60, max_retries=2)
 
 
 async def _judge(question: str, answer: str, facts: list[str]) -> tuple[list[dict], dict]:
@@ -57,14 +65,25 @@ async def _judge(question: str, answer: str, facts: list[str]) -> tuple[list[dic
 
         async def ignore(_):
             return None
-        res = await llm.stream([{"role": "user", "content": msg}], [], "none", ignore, 60)
-        m = re.search(r"\{.*\}", res.text, re.S)
-        data = json.loads(m.group(0)) if m else {"facts": []}
-        price_in = float(os.environ.get("JUDGE_PRICE_IN", "0"))
-        price_out = float(os.environ.get("JUDGE_PRICE_OUT", "0"))
-        usage = {"input_tokens": res.input_tokens, "output_tokens": res.output_tokens,
-                 "cost_usd": (res.input_tokens or 0) * price_in / 1e6 + (res.output_tokens or 0) * price_out / 1e6}
-        return data.get("facts", []), usage
+        usage = {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "failed": 0}
+        for attempt in range(llm.cfg.max_retries + 1):
+            try:
+                res = await llm.stream([{"role": "user", "content": msg}], [], "none", ignore, 60)
+                usage["input_tokens"] += res.input_tokens or 0
+                usage["output_tokens"] += res.output_tokens or 0
+                usage["cost_usd"] += ((res.input_tokens or 0) * _price("IN") + (res.output_tokens or 0) * _price("OUT")) / 1e6
+                items = json.loads(re.search(r"\{.*\}", res.text, re.S).group(0))["facts"]
+                if {int(i["index"]) for i in items} != set(range(len(facts))) or any(int(i["score"]) not in (0, 1, 2) for i in items):
+                    raise ValueError("judge did not score every fact")
+                return items, usage
+            except LLMError as exc:
+                if not exc.retryable:
+                    raise  # wrong key or request: stop instead of silently scoring with the heuristic
+                await asyncio.sleep(min(exc.retry_after or 2 ** attempt, 20))
+            except (AttributeError, KeyError, TypeError, ValueError):  # no JSON or wrong shape: ask again
+                pass
+        usage["failed"] = 1
+        return [], usage
     finally:
         await llm.close()
 
@@ -72,7 +91,7 @@ async def _judge(question: str, answer: str, facts: list[str]) -> tuple[list[dic
 def score_case(case: dict, steps: list[dict]) -> tuple[dict, dict | None]:
     if not enabled():
         return {}, None
-    scores, usage = {}, {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}
+    scores, usage = {}, {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "failed": 0}
     for rec in steps:
         facts = rec["spec"].get("required_facts") or [] if rec["op"] == "message" else []
         if not facts:

@@ -45,7 +45,7 @@ make test      # pytest в контейнере: реальные Postgres/pgvec
 | `make switch CONFIG=candidate` | Переключение развёрнутой конфигурации с контролируемым перезапуском, диалоги сохраняются |
 | `make traces`, `make demo-doc-update`, `make demo-switch` | Трассы для отчёта, обновление документа, переключение и откат |
 | `make down` | Остановить, данные сохранить |
-| `make clean` | Удалить контейнеры, сеть и **тома этого проекта** (`nimbusdesk-hw3_pg_main`, `_pg_vector`, `_phoenix_data`): все диалоги, память, обращения, индекс и трассы. Не трогает образы, `results/`, `.env` и другие проекты Compose (имя проекта задано в `docker-compose.yml`). После этого нужны `make up && make seed`. Собранные образы удаляются отдельно: `docker image rm nimbusdesk/app:dev nimbusdesk/phoenix:23.0.0` |
+| `make clean` | Удалить контейнеры, сеть и **тома этого проекта** (`nimbusdesk-hw3_pg_main`, `_pg_vector`, `_phoenix_data`): все диалоги, память, обращения, индекс и трассы. Не трогает образы, `results/`, `.env` и другие проекты Compose (имя проекта задано в `docker-compose.yml`). После этого нужны `make up && make seed`. Собранные образы удаляются отдельно: `docker image rm nimbusdesk/app:nimbusdesk-hw3 nimbusdesk/phoenix:23.0.0-nimbusdesk-hw3` |
 
 Перезапуск с сохранением: `make down && make up` сохраняет диалоги, память и обращения
 (`results/diagnostics/persistence_demo.txt`). Все артефакты отчёта пересоздаёт `scripts/reproduce_results.sh`.

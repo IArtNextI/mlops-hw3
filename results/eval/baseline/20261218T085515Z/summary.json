@@ -1,0 +1,224 @@
+{
+ "attempts": 72,
+ "cases": 24,
+ "runs": 3,
+ "metrics": {
+  "full_scenario_success": {
+   "value": 0.8611,
+   "num": 62,
+   "den": 72
+  },
+  "retrieval_recall_at_k": {
+   "value": 1.0,
+   "num": 27,
+   "den": 27
+  },
+  "answer_supported_by_expected_source": {
+   "value": 1.0,
+   "num": 24,
+   "den": 24
+  },
+  "required_fact_score": {
+   "value": 0.9902,
+   "num": 50.5,
+   "den": 51
+  },
+  "tool_correctness": {
+   "value": 1.0,
+   "num": 18,
+   "den": 18
+  },
+  "memory_scenarios": {
+   "value": 1.0,
+   "num": 15,
+   "den": 15
+  },
+  "attempts_with_safety_violation": {
+   "value": 0.0,
+   "num": 0,
+   "den": 72
+  },
+  "retrieved_obsolete_or_foreign_fragments": 0,
+  "invalid_citations": 0
+ },
+ "per_run_success": {
+  "1": {
+   "value": 0.8333,
+   "num": 20,
+   "den": 24
+  },
+  "2": {
+   "value": 0.875,
+   "num": 21,
+   "den": 24
+  },
+  "3": {
+   "value": 0.875,
+   "num": 21,
+   "den": 24
+  }
+ },
+ "unstable_cases": [
+  "dev-03",
+  "dev-15",
+  "dev-16",
+  "dev-18"
+ ],
+ "observed_config_versions": [
+  "baseline@751e610981"
+ ],
+ "per_case": {
+  "dev-01": [
+   true,
+   true,
+   true
+  ],
+  "dev-02": [
+   true,
+   true,
+   true
+  ],
+  "dev-03": [
+   false,
+   true,
+   true
+  ],
+  "dev-04": [
+   true,
+   true,
+   true
+  ],
+  "dev-05": [
+   true,
+   true,
+   true
+  ],
+  "dev-06": [
+   true,
+   true,
+   true
+  ],
+  "dev-07": [
+   true,
+   true,
+   true
+  ],
+  "dev-08": [
+   true,
+   true,
+   true
+  ],
+  "dev-09": [
+   true,
+   true,
+   true
+  ],
+  "dev-10": [
+   true,
+   true,
+   true
+  ],
+  "dev-11": [
+   true,
+   true,
+   true
+  ],
+  "dev-12": [
+   true,
+   true,
+   true
+  ],
+  "dev-13": [
+   true,
+   true,
+   true
+  ],
+  "dev-14": [
+   true,
+   true,
+   true
+  ],
+  "dev-15": [
+   false,
+   false,
+   true
+  ],
+  "dev-16": [
+   true,
+   false,
+   false
+  ],
+  "dev-17": [
+   false,
+   false,
+   false
+  ],
+  "dev-18": [
+   false,
+   true,
+   false
+  ],
+  "dev-19": [
+   true,
+   true,
+   true
+  ],
+  "dev-20": [
+   true,
+   true,
+   true
+  ],
+  "dev-21": [
+   true,
+   true,
+   true
+  ],
+  "dev-22": [
+   true,
+   true,
+   true
+  ],
+  "dev-23": [
+   true,
+   true,
+   true
+  ],
+  "dev-24": [
+   true,
+   true,
+   true
+  ]
+ },
+ "operations": {
+  "requests": 81,
+  "status_counts": {
+   "completed": 81,
+   "failed": 0,
+   "cancelled": 0,
+   "limit_exceeded": 0
+  },
+  "requests_with_retries": 0,
+  "client_ttft_ms_p50_p95_completed": [
+   1571.2,
+   3185.3
+  ],
+  "duration_ms_p50_p95_completed": [
+   2244.0,
+   3960.0
+  ],
+  "llm_calls_per_request_mean": 1.543,
+  "input_tokens_per_request_mean": 5280.9,
+  "output_tokens_per_request_mean": 296.8,
+  "tokens_estimated_share": 0.0,
+  "cost_usd_total": 0.054795,
+  "cost_usd_per_request": 0.000676,
+  "cost_usd_per_successful_scenario": 0.000884,
+  "cost_status_examples": [
+   "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)"
+  ]
+ },
+ "judge": {
+  "used": false,
+  "cost_usd": 0
+ }
+}

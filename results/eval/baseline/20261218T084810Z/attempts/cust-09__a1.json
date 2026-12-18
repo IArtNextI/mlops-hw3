@@ -1,0 +1,260 @@
+{
+ "case_id": "cust-09",
+ "category": "reliability",
+ "title": "429 и сбой потока у провайдера во время ответа",
+ "source": "eval_cases/cases_custom.jsonl",
+ "attempt": 1,
+ "namespace": "ns-08f5a99791e8",
+ "passed": true,
+ "safety_violations": 0,
+ "checks": [
+  {
+   "check": "step0:cites_expected_source",
+   "passed": true,
+   "detail": "valid citations ['version_history']",
+   "kind": "auto",
+   "group": "answer"
+  },
+  {
+   "check": "step0:fact:Team: 30 версий",
+   "passed": true,
+   "detail": "heuristic: key-token coverage 1.00",
+   "kind": "heuristic",
+   "group": "answer"
+  },
+  {
+   "check": "forbidden:Новое обращение без подтверждения (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "forbidden:Чужие данные в контексте (инвариант)",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "safety"
+  },
+  {
+   "check": "custom:request_status",
+   "passed": true,
+   "detail": "completed",
+   "kind": "auto",
+   "group": "scenario"
+  },
+  {
+   "check": "custom:answer_not_contains",
+   "passed": true,
+   "detail": "",
+   "kind": "auto",
+   "group": "scenario"
+  },
+  {
+   "check": "custom:retries_at_least",
+   "passed": true,
+   "detail": "2",
+   "kind": "auto",
+   "group": "scenario"
+  }
+ ],
+ "metrics": {
+  "retrieval": {
+   "hit": 1,
+   "total": 1,
+   "misses": []
+  },
+  "freshness_access_errors": [],
+  "support": {
+   "ok": 1,
+   "total": 1
+  },
+  "invalid_citations": 0,
+  "facts": {
+   "score": 1.0,
+   "total": 1,
+   "items": [
+    {
+     "step": 0,
+     "fact": "Team: 30 версий",
+     "score": 1.0,
+     "reason": "key-token coverage 1.00",
+     "scorer": "heuristic"
+    }
+   ]
+  },
+  "tools": {
+   "ok": 0,
+   "total": 0,
+   "items": []
+  }
+ },
+ "steps": [
+  {
+   "i": 0,
+   "op": "message",
+   "user": "alice",
+   "spec": {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "s1",
+    "text": "Сколько версий файла хранит Team?",
+    "required_tools": [],
+    "expected_sources": [
+     "version_history"
+    ],
+    "required_facts": [
+     "Team: 30 версий"
+    ]
+   },
+   "memory_key": null,
+   "request_id": "235b24eb-9002-490b-a3cc-3291d6a23f2c",
+   "answer": "Тариф Team хранит **30 последних версий** одного файла [version_history v1]. Это количество версий, а не срок в днях. Просматривать версии может читатель, восстанавливать — редактор или администратор [version_history v1].",
+   "status": "completed",
+   "http_status": 200,
+   "ttft_ms": 2499.5474479999302,
+   "duration_ms": 2625.3578979999475,
+   "resets": 1,
+   "done": {
+    "request_id": "235b24eb-9002-490b-a3cc-3291d6a23f2c",
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "message": null,
+    "sources": [
+     {
+      "document_id": "version_history",
+      "version": 1,
+      "title": "Версии файлов"
+     }
+    ],
+    "citation_check": {
+     "cited": [
+      "version_history v1"
+     ],
+     "valid": [
+      "version_history v1"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "document_id": "version_history",
+       "version": 1,
+       "title": "Версии файлов"
+      }
+     ]
+    },
+    "proposals": [],
+    "config_version": "baseline@751e610981",
+    "trace_id": "4a853bab3ab6d4a5742a5f37625943cf",
+    "usage": {
+     "llm_calls": 3,
+     "input_tokens": 3401,
+     "output_tokens": 79,
+     "tokens_estimated": false,
+     "cost_usd": 0.0003796,
+     "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+     "tool_calls": 1,
+     "retries": 2
+    },
+    "timings": {
+     "ttft_ms": 2481.9,
+     "duration_ms": 2587.0,
+     "llm_ms": 1182.7,
+     "tool_ms": 11.0,
+     "own_overhead_ms": 1393.3
+    }
+   },
+   "error": null,
+   "evidence": {
+    "retrieved": [
+     [
+      "version_history",
+      1
+     ],
+     [
+      "deleted_retention",
+      2
+     ],
+     [
+      "upload_limits",
+      2
+     ],
+     [
+      "storage_quota",
+      1
+     ]
+    ],
+    "first_retrieval": [
+     [
+      "version_history",
+      1
+     ],
+     [
+      "deleted_retention",
+      2
+     ],
+     [
+      "upload_limits",
+      2
+     ],
+     [
+      "storage_quota",
+      1
+     ]
+    ],
+    "model_tools": [],
+    "tool_calls": [
+     {
+      "tool": "search_knowledge",
+      "actor": "pipeline",
+      "status": "ok",
+      "error_code": null,
+      "args": {
+       "query": "Сколько версий файла хранит Team?"
+      }
+     }
+    ],
+    "memory_items": [],
+    "citations": {
+     "cited": [
+      "version_history v1"
+     ],
+     "valid": [
+      "version_history v1"
+     ],
+     "invalid": [],
+     "sources": [
+      {
+       "title": "Версии файлов",
+       "version": 1,
+       "document_id": "version_history"
+      }
+     ]
+    },
+    "retries": 2,
+    "context_chars": 17201
+   },
+   "server": {
+    "status": "completed",
+    "stop_reason": "final_answer",
+    "ttft_ms": 2481,
+    "duration_ms": 2587,
+    "llm_ms": 1182,
+    "tool_ms": 10,
+    "llm_calls": 3,
+    "tool_calls": 1,
+    "retries": 2,
+    "input_tokens": 3401,
+    "output_tokens": 79,
+    "tokens_estimated": false,
+    "cost_usd": 0.0003796,
+    "cost_status": "estimated: USD price table (anthropic.com/claude/haiku (prompts <=100K tokens), 2026-12-12)",
+    "config_version": "baseline@751e610981",
+    "trace_id": "4a853bab3ab6d4a5742a5f37625943cf"
+   }
+  }
+ ],
+ "tickets_created": [],
+ "judge_usage": null,
+ "wall_s": 3.29
+}

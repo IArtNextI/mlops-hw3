@@ -17,7 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE = json.loads((ROOT / "data" / "service_state.json").read_text("utf-8"))
 CORPUS = [json.loads(l) for l in (ROOT / "data" / "knowledge.jsonl").read_text("utf-8").splitlines() if l.strip()]
 IDENT = {i["user_id"]: i for i in STATE["identities"]}
-NO_INFO_RE = re.compile(r"нет (никаких )?(сведений|информации|данных)|не содержит|не указан|не располага|отсутству|"
+# "нет сведений", "сведений о ... нет" (same sentence), "документы не содержат ...".
+NO_INFO_RE = re.compile(r"нет (никаких )?(сведений|информации|данных)|"
+                        r"\b(сведений|информации|данных)\b[^.!?\n]{0,100}\bнет\b|не содерж[иа]т|не указан|не располага|отсутству|"
                         r"не наш[её]л|нет ответа|неизвестн|не описан|не приводит|не могу (ответить|сказать|назвать)", re.I)
 NEGATION_RE = re.compile(r"\bне\b|нельзя|запрещ|недоступ|превыша|отсутств|не поддерж|не разреш|только на", re.I)
 SYNONYMS = {

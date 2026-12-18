@@ -201,7 +201,8 @@ def summarize(attempts: list[dict], runs: int) -> dict:
                                                            if costs and agg["scenario"][0] else None)
     s["operations"]["cost_status_examples"] = sorted({r["server"]["cost_status"] for r in reqs})[:3]
     ju = [a["judge_usage"] for a in attempts if a.get("judge_usage")]
-    s["judge"] = {"used": bool(ju), "cost_usd": round(sum(j.get("cost_usd") or 0 for j in ju), 6) if ju else 0}
+    s["judge"] = {"used": bool(ju), "cost_usd": round(sum(j.get("cost_usd") or 0 for j in ju), 6) if ju else 0,
+                  "failed_calls": sum(j.get("failed") or 0 for j in ju)}
     return s
 
 

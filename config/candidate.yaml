@@ -20,8 +20,8 @@ llm:
   retry_max_delay_s: 8.0
 
 prompt:
-  system_file: prompts/agent_v1.md
-  version: agent_v1
+  system_file: prompts/agent_v2.md
+  version: agent_v2
 
 embedding:
   provider: hashing                         # deterministic, offline; see nimbus/embeddings.py
